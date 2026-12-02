@@ -1,0 +1,7 @@
+## Mẫu cấu hình cho ứng dụng Android Máy Ảnh Việt Nam
+## Sao chép file này thành local.properties và cập nhật đường dẫn Android SDK nếu cần
+sdk.dir=C\:\\Users\\ASUS\\AppData\\Local\\Android\\Sdk
+SUPABASE_URL=https://fbgppeqpsipqxuneoiie.supabase.co
+SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZiZ3BwZXFwc2lwcXh1bmVvaWllIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUzNjU3MDAsImV4cCI6MjExMDk0MTcwMH0.tfts-yhXh23iFC2QUGLh8p5Gmzg-v4cneEhRp3Bs7Ag
+## Lưu ý bảo mật: KHÔNG đặt VNPAY_TMN_CODE hoặc VNPAY_HASH_SECRET ở phía client/APK.
+## Các secret VNPay chỉ được cấu hình trên Supabase Edge Functions Secrets (VNPAY_TMN_CODE, VNPAY_HASH_SECRET, VNPAY_PAY_URL).

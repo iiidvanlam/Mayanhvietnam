@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="tag_insets_initial_padding" type="id" />
+    <item name="tag_insets_initial_margin" type="id" />
+    <item name="tag_insets_initial_height" type="id" />
+    <item name="tag_spring_press_attached" type="id" />
+    <item name="tag_sheen_controller" type="id" />
+    <item name="tag_counter_animator" type="id" />
+    <item name="tag_counter_detach_listener" type="id" />
+    <item name="tag_counter_last_value" type="id" />
+    <item name="tag_cart_morph_runnable" type="id" />
+    <item name="tag_cart_morph_origin" type="id" />
+    <item name="tag_cart_morph_detach_listener" type="id" />
+</resources>

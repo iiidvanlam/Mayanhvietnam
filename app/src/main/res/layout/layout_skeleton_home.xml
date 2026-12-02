@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <!-- Hero skeleton -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/hero_banner_height"
+        android:background="@drawable/bg_skeleton_block" />
+
+    <!-- 2x4 Category tile skeletons -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:orientation="horizontal">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="68dp"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_skeleton_block" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="68dp"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_skeleton_block" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="68dp"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_skeleton_block" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="68dp"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_skeleton_block" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:orientation="horizontal">
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="68dp"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_skeleton_block" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="68dp"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_skeleton_block" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="68dp"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_skeleton_block" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="68dp"
+            android:layout_margin="4dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_skeleton_block" />
+    </LinearLayout>
+
+    <!-- Section header skeleton -->
+    <View
+        android:layout_width="160dp"
+        android:layout_height="18dp"
+        android:layout_marginTop="18dp"
+        android:background="@drawable/bg_skeleton_block" />
+
+    <!-- 2x2 Card skeletons -->
+    <include
+        layout="@layout/layout_skeleton_grid"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp" />
+</LinearLayout>

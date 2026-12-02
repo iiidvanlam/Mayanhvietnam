@@ -1,0 +1,11 @@
+[functions.vnpay-create]
+verify_jwt = false
+
+[functions.vnpay-status]
+verify_jwt = false
+
+[functions.vnpay-return]
+verify_jwt = false
+
+[functions.vnpay-ipn]
+verify_jwt = false

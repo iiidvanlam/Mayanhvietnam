@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand & Accents (Unified MayAnhVietNam Brand Orange System) -->
+    <color name="brand_orange">#FF6A00</color>
+    <color name="brand_orange_dark">#E65F00</color>
+    <color name="brand_orange_deep">#D94E00</color>
+    <color name="brand_orange_light">#FF9900</color>
+    <color name="brand_orange_tint">#FFF3EB</color>
+    <color name="warm_orange">#ED5F2B</color>
+    <color name="promo_crimson">#E65100</color>
+    <color name="promo_crimson_dark">#BF360C</color>
+
+    <!-- Surfaces & Text -->
+    <color name="dark_surface">#151414</color>
+    <color name="card_surface">#FFFFFF</color>
+    <color name="page_background">#F5F6F8</color>
+    <color name="surface_subtle">#F0F2F5</color>
+    <color name="text_primary">#151414</color>
+    <color name="text_secondary">#666666</color>
+    <color name="text_tertiary">#999999</color>
+    <color name="text_on_primary">#FFFFFF</color>
+    <color name="divider">#E5E7EB</color>
+    <color name="border_light">#D1D5DB</color>
+    <color name="hero_price_scrim">#38000000</color>
+
+    <!-- Status & Badges -->
+    <color name="success_green">#198754</color>
+    <color name="success_green_bg">#E8F5E9</color>
+    <color name="warning_amber">#FFC107</color>
+    <color name="warning_amber_dark">#B45309</color>
+    <color name="info_blue">#0D6EFD</color>
+    <color name="badge_used_bg">#151414</color>
+    <color name="badge_hot_bg">#E65100</color>
+    <color name="badge_gift_bg">#FF6A00</color>
+    <color name="chip_unselected_bg">#FFFFFF</color>
+    <color name="chip_selected_bg">#FFF3EB</color>
+    <color name="error_red">#DC3545</color>
+    <color name="scrim_dark">#80000000</color>
+</resources>

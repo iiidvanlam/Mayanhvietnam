@@ -1,0 +1,25 @@
+buildscript {
+    def isIdeJavaSync = (gradle.startParameter.projectProperties.containsKey('ideJavaModelSync') ||
+            gradle.startParameter.initScripts.any { f ->
+                def p = f.absolutePath.replace('\\', '/').toLowerCase()
+                p.contains('nb-tooling') || p.contains('vscode-gradle') || p.contains('buildship')
+            }) &&
+            !gradle.startParameter.taskNames.any { t ->
+                def lower = t.toLowerCase()
+                lower.contains('assemble') || lower.contains('install') ||
+                lower.contains('lint') || lower.contains('bundle') ||
+                lower.contains('debug') || lower.contains('release') ||
+                lower.contains('syncideclasspath')
+            }
+    gradle.ext.isIdeJavaSync = isIdeJavaSync
+
+    if (!isIdeJavaSync) {
+        repositories {
+            google()
+            mavenCentral()
+        }
+        dependencies {
+            classpath 'com.android.tools.build:gradle:8.13.2'
+        }
+    }
+}

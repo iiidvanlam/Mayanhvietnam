@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App & Brand -->
+    <string name="app_name">Máy Ảnh Việt Nam</string>
+    <string name="brand_logo_text">MAYANHVIETNAM</string>
+    <string name="brand_tagline">Vì lợi ích khách hàng</string>
+    <string name="hotline_phone">0937148222</string>
+    <string name="hotline_display">0937.148.222</string>
+    <string name="sample_phone_placeholder">0937148222</string>
+    <string name="sample_phone_display">0937 148 222</string>
+    <string name="branch_phone_1">0900 000 001</string>
+    <string name="branch_phone_2">0900 000 002</string>
+    <string name="branch_phone_3">0900 000 003</string>
+    <string name="branch_phone_4">0900 000 004</string>
+    <string name="branch_phone_5">0900 000 005</string>
+    <string name="order_hotline_note">Hỗ trợ nhanh: 0937.148.222</string>
+    <string name="error_invalid_vn_phone">Số điện thoại Việt Nam không hợp lệ (VD: 0937148222)</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_catalog">Danh mục</string>
+    <string name="nav_cart">Giỏ hàng</string>
+    <string name="nav_account">Tài khoản</string>
+
+    <!-- Home -->
+    <string name="search_hint">Tìm máy ảnh, flycam, gimbal, lens…</string>
+    <string name="trust_authentic">Chính hãng 100%</string>
+    <string name="trust_warranty">Bảo hành lâu dài</string>
+    <string name="trust_shipping">Giao toàn quốc</string>
+    <string name="trust_installment">Trả góp đa dạng</string>
+    <string name="quick_cat_camera">Máy ảnh</string>
+    <string name="quick_cat_lens">Ống kính</string>
+    <string name="quick_cat_video">Máy quay</string>
+    <string name="quick_cat_action">Action Cam</string>
+    <string name="quick_cat_flycam">Flycam</string>
+    <string name="quick_cat_studio">Studio &amp; Gimbal</string>
+    <string name="quick_cat_used">Hàng cũ giá tốt</string>
+    <string name="quick_cat_accessory">Phụ kiện</string>
+    <string name="section_flash_sale">GIỜ VÀNG GIÁ SỐC</string>
+    <string name="section_top_cameras">TOP MÁY ẢNH</string>
+    <string name="section_top_lenses">TOP ỐNG KÍNH</string>
+    <string name="section_flycam_action">FLYCAM &amp; ACTION CAMERA</string>
+    <string name="section_studio_gimbal">THIẾT BỊ STUDIO &amp; GIMBAL</string>
+    <string name="section_featured_accessories">PHỤ KIỆN CHÍNH HÃNG</string>
+    <string name="section_recently_viewed">SẢN PHẨM VỪA XEM</string>
+    <string name="btn_clear_recent">Xóa lịch sử</string>
+    <string name="btn_compare">So sánh</string>
+    <string name="btn_compared_active">Đang so sánh</string>
+    <string name="btn_share_product">Chia sẻ sản phẩm</string>
+    <string name="compare_sheet_title">So sánh thiết bị (%1$d/%2$d)</string>
+    <string name="compare_bar_summary">Đang chọn %1$d/%2$d thiết bị để so sánh</string>
+    <string name="compare_open_btn">Xem so sánh</string>
+    <string name="compare_clear_all">Xóa hết</string>
+    <string name="compare_added_toast">Đã thêm vào bảng so sánh (%1$d/%2$d)</string>
+    <string name="compare_removed_toast">Đã bỏ khỏi bảng so sánh</string>
+    <string name="compare_limit_toast">Chỉ có thể so sánh tối đa %1$d sản phẩm cùng lúc</string>
+    <string name="compare_empty_message">Chọn nút "So sánh" trên trang chi tiết sản phẩm để đối chiếu thông số, giá chính hãng, giá nhập khẩu và mức cọc.</string>
+    <string name="menu_compare_devices">So sánh máy ảnh &amp; ống kính</string>
+    <string name="menu_deposit_policy">Chính sách đặt cọc &amp; thanh toán VNPay</string>
+    <string name="menu_privacy_clear_data">Quyền riêng tư &amp; Xóa dữ liệu tài khoản</string>
+    <string name="order_search_hint">Tìm theo mã đơn (VD: MAVN-2026...)</string>
+    <string name="btn_reorder_items">Mua lại đơn này</string>
+    <string name="btn_view_now">Xem ngay</string>
+    <string name="tab_new_goods">Hàng mới</string>
+    <string name="tab_used_goods">Hàng cũ</string>
+    <string name="btn_watch_review">Xem video đánh giá</string>
+    <string name="btn_call_quote">GỌI BÁO GIÁ</string>
+
+    <!-- Catalog & Filter -->
+    <string name="tab_all">Tất cả</string>
+    <string name="btn_filter">Bộ lọc</string>
+    <string name="label_sort">Sắp xếp</string>
+    <string name="btn_reset">Đặt lại</string>
+    <string name="btn_apply">Áp dụng</string>
+    <string name="condition_all">Tất cả</string>
+    <string name="condition_new_only">Chỉ hàng mới</string>
+    <string name="condition_used_only">Chỉ hàng cũ</string>
+    <string name="empty_products">Không tìm thấy sản phẩm phù hợp</string>
+
+    <!-- Product Detail, Cart, Checkout & Orders -->
+    <string name="tab_condition_new">MỚI 100%</string>
+    <string name="tab_condition_used">HÀNG CŨ</string>
+    <string name="label_official_price">Giá chính hãng</string>
+    <string name="label_import_price">Giá tốt / Nhập khẩu</string>
+    <string name="label_promo_gifts">Khuyến mãi &amp; Quà tặng</string>
+    <string name="tab_overview">Tổng quan</string>
+    <string name="tab_specs">Thông số kỹ thuật</string>
+    <string name="tab_in_box">Trong hộp có gì</string>
+    <string name="btn_call_now">Gọi ngay</string>
+    <string name="btn_add_to_cart">Thêm giỏ hàng</string>
+    <string name="added_to_cart_badge">✓ Đã thêm</string>
+    <string name="btn_buy_now">ĐẶT HÀNG NGAY</string>
+    <string name="btn_proceed_checkout">Tiến hành đặt hàng</string>
+    <string name="btn_confirm_order">Xác nhận đặt hàng</string>
+    <string name="order_success_title">Đặt hàng thành công</string>
+    <string name="vat_note">Giá đã bao gồm VAT. Hỗ trợ xuất hóa đơn công ty.</string>
+    <string name="salutation_anh">Anh</string>
+    <string name="salutation_chi">Chị</string>
+    <string name="payment_cod">Thanh toán khi nhận hàng (COD)</string>
+    <string name="payment_bank_transfer">Chuyển khoản qua VNPay tiền cọc, phần còn lại chuyển khoản</string>
+    <string name="payment_installment">Trả góp theo hướng dẫn của cửa hàng</string>
+    <string name="payment_momo_paylater">MoMo / Home PayLater</string>
+    <string name="payment_vnpay">Thanh toán trực tuyến VNPay (Thẻ / QR / Ví)</string>
+    <string name="payment_vnpay_short">VNPay</string>
+    <string name="deposit_checkout_notice">Mọi đơn hàng cần được cửa hàng xác nhận đã nhận tiền cọc trước khi giao. Với COD, trả góp hoặc MoMo / Home PayLater, cửa hàng sẽ liên hệ hướng dẫn cách thanh toán cọc.</string>
+    <string name="deposit_checkout_notice_vnpay">Với chuyển khoản, tiền cọc được thanh toán qua VNPay; phần còn lại chuyển khoản theo xác nhận của cửa hàng.</string>
+    <string name="payment_deposit_label">Tiền cọc bắt buộc</string>
+    <string name="payment_deposit_vnpay_label">Tiền cọc qua VNPay</string>
+    <string name="payment_remaining_label">Số tiền còn lại</string>
+    <string name="payment_start_deposit">Thanh toán cọc VNPay</string>
+    <string name="payment_start_deposit_with_amount">%1$s · %2$s</string>
+    <string name="payment_pending_title">Đơn hàng đã tạo</string>
+    <string name="payment_pending_subtitle">Vui lòng hoàn tất tiền cọc qua VNPay. Shop chỉ giao hàng sau khi xác nhận đã nhận cọc.</string>
+    <string name="payment_manual_deposit_pending">Cửa hàng sẽ liên hệ xác nhận tiền cọc theo phương thức bạn đã chọn. Đơn chỉ được giao sau khi cửa hàng xác nhận đã nhận cọc.</string>
+    <string name="payment_manual_confirmation_wait">Chờ cửa hàng xác nhận đã nhận cọc</string>
+    <string name="payment_received_title">Shop đã nhận tiền cọc</string>
+    <string name="payment_received_subtitle">Tiền cọc đã được xác nhận. Shop sẽ liên hệ để xác nhận đơn và phần thanh toán còn lại.</string>
+    <string name="payment_failed_subtitle">Giao dịch chưa thành công. Bạn có thể thử thanh toán lại tiền cọc.</string>
+    <string name="payment_check_status">Kiểm tra trạng thái thanh toán</string>
+    <string name="payment_opening">Đang mở cổng VNPay…</string>
+    <string name="payment_checking">Đang kiểm tra…</string>
+    <string name="payment_status_error">Chưa kiểm tra được trạng thái. Hãy thử lại khi có kết nối mạng.</string>
+    <string name="payment_review_title">Giao dịch cần cửa hàng đối soát</string>
+    <string name="payment_review_subtitle">VNPay báo đã nhận tiền cho đơn đã hủy hoặc hoàn tiền. Đơn chưa được phép giao; cửa hàng sẽ kiểm tra giao dịch.</string>
+    <string name="payment_duplicate_review_subtitle">Hệ thống ghi nhận có giao dịch cọc trùng lặp. Đơn đang tạm khóa giao để cửa hàng đối soát và hoàn phần thanh toán dư.</string>
+    <string name="payment_cancelled_title">Đơn hàng đã hủy</string>
+    <string name="payment_cancelled_subtitle">Đơn này không thể thanh toán tiếp. Liên hệ cửa hàng nếu bạn vừa chuyển tiền.</string>
+    <string name="payment_return_recovery">Không khôi phục được phiên. Mở Đơn mua hoặc liên hệ cửa hàng.</string>
+    <string name="admin_shipping_requires_deposit">Chỉ được giao hoặc hoàn tất đơn sau khi shop xác nhận đã nhận tiền cọc.</string>
+    <string name="admin_shipping_blocked_review">Đơn hàng đang cần đối soát giao dịch VNPay, chưa được phép giao hoặc hoàn tất.</string>
+    <string name="admin_confirm_manual_deposit">Xác nhận đã nhận tiền cọc</string>
+    <string name="admin_manual_deposit_confirm_message">Chỉ xác nhận sau khi đã đối chiếu và nhận đủ tiền cọc.</string>
+    <string name="admin_manual_deposit_confirmed">Đã xác nhận tiền cọc cho đơn hàng.</string>
+    <string name="btn_confirm">Xác nhận</string>
+    <string name="btn_confirm_order_vnpay">Đặt hàng và thanh toán cọc qua VNPay</string>
+    <string name="admin_payment_state_summary">%1$s\nĐã cọc %2$s · Còn lại %3$s</string>
+    <string name="admin_payment_unpaid_summary">%1$s\nCần cọc %2$s · Còn lại %3$s</string>
+    <string name="admin_payment_refunded_summary">%1$s\nTiền cọc %2$s · Còn lại %3$s</string>
+    <string name="admin_payment_review_summary">%1$s\nCọc %2$s · Còn lại %3$s\nMã giao dịch VNPay: %4$s</string>
+    <string name="admin_payment_duplicate_summary">%1$s\nĐã cọc %2$s · Còn lại %3$s\nCó giao dịch cọc trùng cần đối soát. Mã mới nhất: %4$s</string>
+    <string name="cart_deposit_estimate_label">Tiền cọc bắt buộc (tạm tính)</string>
+    <string name="cart_remaining_estimate_label">Còn lại khi nhận hàng</string>
+    <string name="order_retry_vnpay_deposit">Thanh toán cọc VNPay</string>
+    <string name="home_load_error_title">Không thể tải dữ liệu cửa hàng. Vui lòng kiểm tra kết nối mạng.</string>
+    <string name="btn_retry">Thử lại</string>
+    <string name="status_pending">Chờ xác nhận</string>
+    <string name="status_confirmed">Đã xác nhận</string>
+    <string name="status_shipping">Đang giao hàng</string>
+    <string name="status_completed">Hoàn tất</string>
+    <string name="status_cancelled">Đã hủy</string>
+    <string name="stock_in_stock">Còn hàng</string>
+    <string name="stock_out_of_stock">Hết hàng</string>
+
+    <!-- Two-Way Trust Deposit Policy & VNPay -->
+    <string name="deposit_policy_title">Chính sách đặt cọc tin cậy 2 chiều</string>
+    <string name="deposit_policy_summary">Giữ máy &amp; xác nhận đơn nhanh. Hoàn cọc 100% nếu sản phẩm không đúng cam kết.</string>
+    <string name="deposit_policy_full_prepay" formatted="false">Đơn dưới 100.000đ thanh toán đủ 100% giá trị đơn hàng.</string>
+    <string name="deposit_policy_tiers_note" formatted="false">Mức cọc: 10% (&lt; 5tr), 15% (5tr–30tr, tối đa 3tr), 20% (≥ 30tr, tối đa 5tr).</string>
+    <string name="label_deposit_amount">Tiền cọc giữ đơn</string>
+    <string name="label_deposit_rate">Tỷ lệ cọc</string>
+    <string name="label_remaining_amount">Còn lại khi nhận hàng</string>
+    <string name="label_payable_now">Thanh toán ngay</string>
+    <string name="payment_status_label">Trạng thái thanh toán</string>
+    <string name="payment_status_unpaid">Chưa thanh toán</string>
+    <string name="payment_status_pending_vnpay">Chờ thanh toán VNPay</string>
+    <string name="payment_status_deposit_paid">Đã thanh toán tiền cọc</string>
+    <string name="payment_status_paid">Đã thanh toán đủ</string>
+    <string name="payment_status_failed">Thanh toán thất bại</string>
+    <string name="payment_status_refunded">Đã hoàn tiền</string>
+    <string name="vnpay_activity_title">Cổng thanh toán VNPay</string>
+    <string name="vnpay_sandbox_badge">MÔI TRƯỜNG SANDBOX v2.1.0</string>
+    <string name="vnpay_order_info">Thanh toán cọc đơn hàng %1$s</string>
+    <string name="vnpay_demo_confirm_btn">Xác nhận thanh toán Sandbox (00)</string>
+    <string name="vnpay_demo_fail_btn">Mô phỏng hủy / thất bại</string>
+    <string name="vnpay_verifying">Đang xác thực giao dịch VNPay…</string>
+    <string name="vnpay_success_toast">Thanh toán VNPay thành công</string>
+    <string name="vnpay_failed_toast">Thanh toán VNPay chưa hoàn tất hoặc bị hủy</string>
+    <string name="vnpay_txn_ref_label">Mã giao dịch VNPay</string>
+
+    <!-- Common UI & Accessibility -->
+    <string name="cd_back">Quay lại</string>
+    <string name="cd_brand_logo">Logo Máy Ảnh Việt Nam</string>
+    <string name="cd_product_image">Hình ảnh sản phẩm</string>
+    <string name="cd_favorite">Yêu thích</string>
+    <string name="cd_remove_item">Xóa sản phẩm</string>
+    <string name="cd_branch">Chi nhánh</string>
+    <string name="btn_close">Đóng</string>
+    <string name="btn_cancel">Hủy</string>
+    <string name="btn_save">Lưu</string>
+    <string name="btn_update">Cập nhật</string>
+    <string name="btn_view_all">Xem tất cả</string>
+    <string name="label_subtotal">Tạm tính</string>
+    <string name="label_discount">Giảm giá</string>
+    <string name="label_total_payable">Tổng cộng</string>
+
+    <!-- Account & Admin -->
+    <string name="btn_login">Đăng nhập</string>
+    <string name="btn_register">Đăng ký</string>
+    <string name="btn_logout">Đăng xuất</string>
+    <string name="menu_my_orders">Đơn hàng của tôi</string>
+    <string name="menu_wishlist">Sản phẩm yêu thích</string>
+    <string name="menu_branches">Hệ thống 5 chi nhánh</string>
+    <string name="btn_admin_portal">Vào trang Quản trị (Admin)</string>
+    <string name="admin_dashboard_title">Quản trị Máy Ảnh Việt Nam</string>
+    <string name="admin_manage_products">Quản lý sản phẩm</string>
+    <string name="admin_manage_orders">Quản lý đơn hàng</string>
+    <string name="admin_add_product">Thêm sản phẩm</string>
+    <string name="admin_edit_product">Chỉnh sửa sản phẩm</string>
+    <string name="admin_manage_used">Quản lý máy cũ</string>
+
+    <!-- Exact SQL CHECK values for used_units.condition_grade -->
+    <string-array name="used_condition_grades">
+        <item>Like new</item>
+        <item>Ngoại hình Đẹp</item>
+        <item>Ngoại hình Khá</item>
+        <item>Trung bình, hoạt động tốt</item>
+        <item>Mới 100%</item>
+    </string-array>
+
+    <!-- Sort options matching FilterQueryBuilder.SORT_* indices 0..4 -->
+    <string-array name="catalog_sort_options">
+        <item>Mặc định</item>
+        <item>Giá chính hãng tăng</item>
+        <item>Giá chính hãng giảm</item>
+        <item>Giá tốt tăng</item>
+        <item>Giá tốt giảm</item>
+    </string-array>
+
+    <!-- Order statuses matching orders.status CHECK values -->
+    <string-array name="order_status_codes">
+        <item>pending</item>
+        <item>confirmed</item>
+        <item>shipping</item>
+        <item>completed</item>
+        <item>cancelled</item>
+    </string-array>
+
+    <string-array name="order_status_labels">
+        <item>Chờ xác nhận</item>
+        <item>Đã xác nhận</item>
+        <item>Đang giao hàng</item>
+        <item>Hoàn tất</item>
+        <item>Đã hủy</item>
+    </string-array>
+</resources>

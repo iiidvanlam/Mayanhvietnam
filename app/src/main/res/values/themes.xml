@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Base.Theme.MayAnhVietNam" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand_orange</item>
+        <item name="colorOnPrimary">@color/text_on_primary</item>
+        <item name="colorPrimaryContainer">@color/brand_orange_tint</item>
+        <item name="colorOnPrimaryContainer">@color/brand_orange_dark</item>
+        <item name="colorSecondary">@color/warm_orange</item>
+        <item name="colorOnSecondary">@color/text_on_primary</item>
+        <item name="colorSecondaryContainer">@color/brand_orange_tint</item>
+        <item name="colorOnSecondaryContainer">@color/dark_surface</item>
+        <item name="colorTertiary">@color/brand_orange_dark</item>
+        <item name="colorError">@color/error_red</item>
+        <item name="android:colorBackground">@color/page_background</item>
+        <item name="android:windowBackground">@color/page_background</item>
+        <item name="colorSurface">@color/card_surface</item>
+        <item name="colorSurfaceVariant">@color/surface_subtle</item>
+        <item name="colorSurfaceContainerLowest">@color/card_surface</item>
+        <item name="colorSurfaceContainerLow">@color/card_surface</item>
+        <item name="colorSurfaceContainer">@color/card_surface</item>
+        <item name="colorSurfaceContainerHigh">@color/card_surface</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_subtle</item>
+        <item name="elevationOverlayEnabled">false</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorOutline">@color/divider</item>
+        <item name="android:statusBarColor">@color/card_surface</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">@color/card_surface</item>
+    </style>
+
+    <style name="Theme.MayAnhVietNam" parent="Base.Theme.MayAnhVietNam" />
+
+    <style name="Theme.MayAnhVietNam.Splash" parent="Base.Theme.MayAnhVietNam">
+        <item name="android:windowBackground">@drawable/bg_launch_splash</item>
+        <item name="android:statusBarColor">@color/brand_orange</item>
+        <item name="android:navigationBarColor">@color/brand_orange_dark</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Widget.MayAnh.Button.Primary" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/brand_orange</item>
+        <item name="android:textColor">@color/text_on_primary</item>
+        <item name="cornerRadius">@dimen/card_radius_small</item>
+    </style>
+
+    <style name="Widget.MayAnh.Button.Crimson" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/brand_orange_dark</item>
+        <item name="android:textColor">@color/text_on_primary</item>
+        <item name="cornerRadius">@dimen/card_radius_small</item>
+    </style>
+
+    <style name="Widget.MayAnh.Button.OutlineOrange" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">@color/brand_orange</item>
+        <item name="android:textColor">@color/brand_orange_dark</item>
+        <item name="cornerRadius">@dimen/card_radius_small</item>
+    </style>
+
+    <style name="Widget.MayAnh.BottomNav.ActiveIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/brand_orange_tint</item>
+    </style>
+</resources>

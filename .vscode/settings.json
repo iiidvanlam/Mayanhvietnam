@@ -1,0 +1,28 @@
+{
+  "jdk.jdkhome": "C:\\Program Files\\Java\\jdk-17",
+  "jdk.project.jdkhome": "C:\\Program Files\\Java\\jdk-17",
+  "java.import.gradle.enabled": true,
+  "java.import.gradle.wrapper.enabled": true,
+  "java.import.gradle.java.home": "C:\\Program Files\\Java\\jdk-17",
+  "java.import.gradle.arguments": "-PideJavaModelSync=true",
+  "java.gradle.buildServer.enabled": "off",
+  "java.gradle.buildServer.openBuildOutput": "neverOpen",
+  "java.jdt.ls.java.home": "C:\\Program Files\\Java\\jdk-17",
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-17",
+      "path": "C:\\Program Files\\Java\\jdk-17",
+      "default": true
+    }
+  ],
+  "java.configuration.updateBuildConfiguration": "interactive",
+  "java.errors.incompleteClasspath.severity": "warning",
+  "emulator.emulatorPath": "C:\\Users\\ASUS\\AppData\\Local\\Android\\Sdk\\emulator",
+  "emulator.emulatorPathWindows": "C:\\Users\\ASUS\\AppData\\Local\\Android\\Sdk\\emulator",
+  "terminal.integrated.env.windows": {
+    "JAVA_HOME": "C:\\Program Files\\Java\\jdk-17",
+    "ANDROID_HOME": "C:\\Users\\ASUS\\AppData\\Local\\Android\\Sdk",
+    "ANDROID_SDK_ROOT": "C:\\Users\\ASUS\\AppData\\Local\\Android\\Sdk",
+    "PATH": "C:\\Program Files\\Java\\jdk-17\\bin;C:\\Users\\ASUS\\AppData\\Local\\Android\\Sdk\\platform-tools;C:\\Users\\ASUS\\AppData\\Local\\Android\\Sdk\\emulator;${env:PATH}"
+  }
+}

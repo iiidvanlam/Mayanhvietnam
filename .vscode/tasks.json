@@ -1,0 +1,54 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Android: Launch Emulator (Pixel_10)",
+      "type": "shell",
+      "command": "Start-Process -FilePath 'C:\\Users\\ASUS\\AppData\\Local\\Android\\Sdk\\emulator\\emulator.exe' -ArgumentList '-avd','Pixel_10'",
+      "problemMatcher": []
+    },
+    {
+      "label": "Android: Launch Emulator (Gọn cho màn Laptop)",
+      "type": "shell",
+      "command": "$env:QT_AUTO_SCREEN_SCALE_FACTOR='0'; $env:QT_ENABLE_HIGHDPI_SCALING='0'; Start-Process -FilePath 'C:\\Users\\ASUS\\AppData\\Local\\Android\\Sdk\\emulator\\emulator.exe' -ArgumentList '-avd','Pixel_10','-no-skin'",
+      "problemMatcher": []
+    },
+    {
+      "label": "Android: Build Debug APK",
+      "type": "shell",
+      "command": ".\\gradlew.bat assembleDebug",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Android: Sync Java IDE Classpath",
+      "type": "shell",
+      "command": ".\\gradlew.bat syncIdeClasspath",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Android: Install & Run App",
+      "type": "shell",
+      "command": ".\\gradlew.bat installDebug; if ($LASTEXITCODE -eq 0) { adb shell am start -n com.mayanhvietnam.app/.ui.main.MainActivity }",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "Android: Check Devices (adb)",
+      "type": "shell",
+      "command": "adb devices",
+      "problemMatcher": []
+    },
+    {
+      "label": "Android: Run Unit Tests",
+      "type": "shell",
+      "command": ".\\gradlew.bat testDebugUnitTest",
+      "group": "test",
+      "problemMatcher": []
+    }
+  ]
+}

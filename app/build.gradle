@@ -1,0 +1,177 @@
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def isIdeJavaSync = gradle.ext.has('isIdeJavaSync') && gradle.ext.isIdeJavaSync
+
+if (isIdeJavaSync) {
+    apply plugin: 'java'
+    apply plugin: 'eclipse'
+
+    // Keep IDE background compilation isolated from Android AGP build intermediates
+    layout.buildDirectory.set(file('build/ide-java'))
+
+    java {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.compilerArgs.addAll(['-Xlint:all,-serial,-processing'])
+    }
+
+    sourceSets {
+        main {
+            java {
+                srcDirs = [
+                        'src/main/java',
+                        'build/generated/source/buildConfig/debug',
+                        'build/generated/data_binding_base_class_source_out/debug/out',
+                        'build/generated/ap_generated_sources/debug/out'
+                ]
+            }
+        }
+        test {
+            java {
+                srcDirs = ['src/test/java']
+            }
+        }
+    }
+
+    def sdkDir = localProperties.getProperty('sdk.dir')
+            ?: System.getenv('ANDROID_HOME')
+            ?: System.getenv('ANDROID_SDK_ROOT')
+            ?: (System.getenv('LOCALAPPDATA') ? "${System.getenv('LOCALAPPDATA')}/Android/Sdk" : '')
+    def androidJar = sdkDir ? file("${sdkDir}/platforms/android-36/android.jar") : null
+
+    dependencies {
+        if (androidJar != null && androidJar.exists()) {
+            implementation files(androidJar)
+            testImplementation files(androidJar)
+        }
+        implementation fileTree(dir: 'build/ide-libs/main', include: ['*.jar'])
+        testImplementation fileTree(dir: 'build/ide-libs/test', include: ['*.jar'])
+    }
+} else {
+    apply plugin: 'com.android.application'
+
+    def supabaseUrl = localProperties.getProperty('SUPABASE_URL', 'https://fbgppeqpsipqxuneoiie.supabase.co')
+    def supabaseAnonKey = localProperties.getProperty('SUPABASE_ANON_KEY', 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZiZ3BwZXFwc2lwcXh1bmVvaWllIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTUzNjU3MDAsImV4cCI6MjExMDk0MTcwMH0.tfts-yhXh23iFC2QUGLh8p5Gmzg-v4cneEhRp3Bs7Ag')
+
+    android {
+        namespace 'com.mayanhvietnam.app'
+        compileSdk 36
+
+        defaultConfig {
+            applicationId "com.mayanhvietnam.app"
+            minSdk 24
+            targetSdk 36
+            versionCode 1
+            versionName "1.0.0"
+
+            testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+            buildConfigField "String", "SUPABASE_URL", "\"${supabaseUrl}\""
+            buildConfigField "String", "SUPABASE_ANON_KEY", "\"${supabaseAnonKey}\""
+        }
+
+        buildTypes {
+            release {
+                minifyEnabled false
+                proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            }
+        }
+
+        compileOptions {
+            sourceCompatibility JavaVersion.VERSION_17
+            targetCompatibility JavaVersion.VERSION_17
+        }
+
+        buildFeatures {
+            viewBinding true
+            buildConfig true
+        }
+
+        testOptions {
+            unitTests.returnDefaultValues = true
+        }
+    }
+
+    dependencies {
+        implementation 'androidx.appcompat:appcompat:1.7.0'
+        implementation 'com.google.android.material:material:1.12.0'
+        implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
+        implementation 'androidx.recyclerview:recyclerview:1.3.2'
+        implementation 'androidx.viewpager2:viewpager2:1.1.0'
+        implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.1.0'
+        implementation 'androidx.cardview:cardview:1.0.0'
+
+        // Networking: Retrofit 2 + OkHttp 3 + Gson (Supabase REST / Auth / RPC / Storage)
+        implementation 'com.squareup.retrofit2:retrofit:2.11.0'
+        implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+        implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+        implementation 'com.squareup.okhttp3:logging-interceptor:4.12.0'
+        implementation 'com.google.code.gson:gson:2.11.0'
+
+        // Image loading
+        implementation 'com.github.bumptech.glide:glide:4.16.0'
+        annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
+
+        // Unit testing
+        testImplementation 'junit:junit:4.13.2'
+        testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    }
+
+    tasks.register('syncIdeClasspath') {
+        dependsOn 'processDebugResources', 'generateDebugBuildConfig',
+                'dataBindingGenBaseClassesDebug', 'compileDebugJavaWithJavac',
+                'compileDebugUnitTestJavaWithJavac'
+        doLast {
+            def mainOut = layout.buildDirectory.dir('ide-libs/main').get().asFile
+            def testOut = layout.buildDirectory.dir('ide-libs/test').get().asFile
+            project.delete(mainOut, testOut)
+            mainOut.mkdirs()
+            testOut.mkdirs()
+
+            def seen = new HashSet<String>()
+            int idx = 0
+            tasks.named('compileDebugJavaWithJavac').get().classpath.files.each { File f ->
+                if (f.exists() && f.isFile() && f.name.endsWith('.jar') && seen.add(f.canonicalPath)) {
+                    idx++
+                    def parentName = f.parentFile != null
+                            ? f.parentFile.name.replaceAll('[^A-Za-z0-9._-]', '_')
+                            : 'lib'
+                    def dest = new File(mainOut, String.format('%03d_%s_%s', idx, parentName, f.name))
+                    java.nio.file.Files.copy(
+                            f.toPath(),
+                            dest.toPath(),
+                            java.nio.file.StandardCopyOption.REPLACE_EXISTING
+                    )
+                }
+            }
+            tasks.named('compileDebugUnitTestJavaWithJavac').get().classpath.files.each { File f ->
+                if (f.exists() && f.isFile() && f.name.endsWith('.jar') && seen.add(f.canonicalPath)) {
+                    idx++
+                    def parentName = f.parentFile != null
+                            ? f.parentFile.name.replaceAll('[^A-Za-z0-9._-]', '_')
+                            : 'testlib'
+                    def dest = new File(testOut, String.format('%03d_%s_%s', idx, parentName, f.name))
+                    java.nio.file.Files.copy(
+                            f.toPath(),
+                            dest.toPath(),
+                            java.nio.file.StandardCopyOption.REPLACE_EXISTING
+                    )
+                }
+            }
+        }
+    }
+
+    tasks.matching { it.name == 'assembleDebug' || it.name == 'testDebugUnitTest' }.configureEach {
+        finalizedBy('syncIdeClasspath')
+    }
+}

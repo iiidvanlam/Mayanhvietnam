@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/card_surface">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/spacing_lg">
+
+    <TextView
+        android:id="@+id/tv_dialog_product_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Quản lý máy cũ"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Danh sách máy cũ hiện có theo chi nhánh"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_admin_used_units"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:layout_marginTop="@dimen/spacing_sm" />
+
+    <TextView
+        android:id="@+id/tv_empty_used"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:padding="@dimen/spacing_md"
+        android:text="Chưa có máy cũ nào cho sản phẩm này"
+        android:textColor="@color/text_secondary"
+        android:textSize="13sp"
+        android:visibility="gone" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginVertical="@dimen/spacing_md"
+        android:background="@color/divider" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Thêm máy cũ mới vào kho"
+        android:textColor="@color/brand_orange"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_xs"
+        android:orientation="horizontal">
+
+        <Spinner
+            android:id="@+id/spinner_condition_grade"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_weight="1" />
+
+        <Spinner
+            android:id="@+id/spinner_branch"
+            android:layout_width="0dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="@dimen/spacing_sm"
+            android:layout_weight="1" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/et_used_price"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:hint="Giá bán máy cũ (VNĐ) *"
+            android:inputType="number"
+            android:textSize="13sp" />
+
+        <EditText
+            android:id="@+id/et_used_warranty"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/spacing_sm"
+            android:layout_weight="1"
+            android:hint="BH (tháng)"
+            android:inputType="number"
+            android:text="6"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/et_used_shutter_serial"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Số shot / Tình trạng kính (VD: ~3.200 shots, đẹp 99%)"
+        android:inputType="text"
+        android:textSize="13sp" />
+
+    <EditText
+        android:id="@+id/et_used_accessories"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Phụ kiện kèm (Pin zin, sạc zin, dây đeo…)"
+        android:inputType="text"
+        android:text="Pin zin, sạc zin, dây đeo, nắp body"
+        android:textSize="13sp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/spacing_md"
+        android:gravity="end"
+        android:orientation="horizontal">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_close_dialog"
+            style="@style/Widget.MayAnh.Button.OutlineOrange"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/button_height"
+            android:text="Đóng" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_add_used_unit"
+            style="@style/Widget.MayAnh.Button.Primary"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/button_height"
+            android:layout_marginStart="@dimen/spacing_sm"
+            android:text="+ Thêm máy cũ" />
+    </LinearLayout>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

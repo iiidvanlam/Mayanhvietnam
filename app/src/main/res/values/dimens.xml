@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Radii & Stroke -->
+    <dimen name="card_radius">12dp</dimen>
+    <dimen name="card_radius_small">8dp</dimen>
+    <dimen name="pill_radius">24dp</dimen>
+    <dimen name="badge_radius">6dp</dimen>
+    <dimen name="stroke_width_thin">1dp</dimen>
+
+    <!-- Spacing -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">12dp</dimen>
+    <dimen name="spacing_lg">16dp</dimen>
+    <dimen name="spacing_xl">24dp</dimen>
+
+    <!-- Component Sizes -->
+    <dimen name="header_height">56dp</dimen>
+    <dimen name="search_bar_height">40dp</dimen>
+    <dimen name="button_height">48dp</dimen>
+    <dimen name="button_height_sm">40dp</dimen>
+    <dimen name="chip_height">36dp</dimen>
+    <dimen name="bottom_nav_height">64dp</dimen>
+    <dimen name="sticky_bar_height">64dp</dimen>
+    <dimen name="product_card_image_height">150dp</dimen>
+    <dimen name="hero_banner_height">190dp</dimen>
+    <dimen name="icon_size_sm">18dp</dimen>
+    <dimen name="icon_size_md">24dp</dimen>
+    <dimen name="icon_size_lg">32dp</dimen>
+</resources>
