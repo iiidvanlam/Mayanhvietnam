@@ -1,25 +1,25 @@
-buildscript {
-    def isIdeJavaSync = (gradle.startParameter.projectProperties.containsKey('ideJavaModelSync') ||
-            gradle.startParameter.initScripts.any { f ->
-                def p = f.absolutePath.replace('\\', '/').toLowerCase()
-                p.contains('nb-tooling') || p.contains('vscode-gradle') || p.contains('buildship')
-            }) &&
-            !gradle.startParameter.taskNames.any { t ->
-                def lower = t.toLowerCase()
-                lower.contains('assemble') || lower.contains('install') ||
-                lower.contains('lint') || lower.contains('bundle') ||
-                lower.contains('debug') || lower.contains('release') ||
-                lower.contains('syncideclasspath')
-            }
-    gradle.ext.isIdeJavaSync = isIdeJavaSync
+// Cấu hình Gradle gốc cho đồ án phần mềm Desktop Java 17 (Máy Ảnh Việt Nam)
 
-    if (!isIdeJavaSync) {
-        repositories {
-            google()
-            mavenCentral()
-        }
-        dependencies {
-            classpath 'com.android.tools.build:gradle:8.13.2'
-        }
-    }
+tasks.register('run') {
+    group = 'application'
+    description = 'Chạy phần mềm Desktop Máy Ảnh Việt Nam'
+    dependsOn ':desktop-app:run'
+}
+
+tasks.register('build') {
+    group = 'build'
+    description = 'Biên dịch và đóng gói phần mềm Desktop'
+    dependsOn ':desktop-app:build'
+}
+
+tasks.register('installDist') {
+    group = 'distribution'
+    description = 'Tạo thư mục chạy độc lập (desktop-app/build/install/mayanh-desktop)'
+    dependsOn ':desktop-app:installDist'
+}
+
+tasks.register('clean') {
+    group = 'build'
+    description = 'Xóa dữ liệu build'
+    dependsOn ':desktop-app:clean'
 }

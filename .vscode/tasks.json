@@ -2,21 +2,21 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Android: Launch Emulator (Pixel_10)",
+      "label": "Desktop: Start MySQL (XAMPP 3307)",
       "type": "shell",
-      "command": "Start-Process -FilePath 'C:\\Users\\ASUS\\AppData\\Local\\Android\\Sdk\\emulator\\emulator.exe' -ArgumentList '-avd','Pixel_10'",
+      "command": ".\\start-mysql.bat",
       "problemMatcher": []
     },
     {
-      "label": "Android: Launch Emulator (Gọn cho màn Laptop)",
+      "label": "Desktop: Run App (1-Click MySQL + Desktop)",
       "type": "shell",
-      "command": "$env:QT_AUTO_SCREEN_SCALE_FACTOR='0'; $env:QT_ENABLE_HIGHDPI_SCALING='0'; Start-Process -FilePath 'C:\\Users\\ASUS\\AppData\\Local\\Android\\Sdk\\emulator\\emulator.exe' -ArgumentList '-avd','Pixel_10','-no-skin'",
+      "command": ".\\start-app.bat",
       "problemMatcher": []
     },
     {
-      "label": "Android: Build Debug APK",
+      "label": "Desktop: Build & InstallDist",
       "type": "shell",
-      "command": ".\\gradlew.bat assembleDebug",
+      "command": ".\\gradlew.bat build installDist --no-daemon",
       "group": {
         "kind": "build",
         "isDefault": true
@@ -24,30 +24,9 @@
       "problemMatcher": []
     },
     {
-      "label": "Android: Sync Java IDE Classpath",
+      "label": "Desktop: Refresh Eclipse Project",
       "type": "shell",
-      "command": ".\\gradlew.bat syncIdeClasspath",
-      "group": "build",
-      "problemMatcher": []
-    },
-    {
-      "label": "Android: Install & Run App",
-      "type": "shell",
-      "command": ".\\gradlew.bat installDebug; if ($LASTEXITCODE -eq 0) { adb shell am start -n com.mayanhvietnam.app/.ui.main.MainActivity }",
-      "group": "build",
-      "problemMatcher": []
-    },
-    {
-      "label": "Android: Check Devices (adb)",
-      "type": "shell",
-      "command": "adb devices",
-      "problemMatcher": []
-    },
-    {
-      "label": "Android: Run Unit Tests",
-      "type": "shell",
-      "command": ".\\gradlew.bat testDebugUnitTest",
-      "group": "test",
+      "command": ".\\gradlew.bat -p desktop-app eclipse --no-daemon",
       "problemMatcher": []
     }
   ]
