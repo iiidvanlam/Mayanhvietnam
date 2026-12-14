@@ -1,0 +1,240 @@
+
+CHƯƠNG 1: TỔNG QUAN ĐỀ TÀI VÀ PHÂN CÔNG NHIỆM VỤ
+
+1.1 Đặt vấn đề và lý do chọn đề tài
+Trong những năm gần đây, thị trường thiết bị nhiếp ảnh và quay phim chuyên nghiệp tại Việt Nam phát triển mạnh mẽ cùng với nhu cầu sáng tạo nội dung số, quay dựng thương mại, du lịch và sự kiện. Khác với các cửa hàng bán lẻ hàng tiêu dùng thông thường, một cửa hàng chuyên doanh máy ảnh, ống kính, flycam và thiết bị phòng thu (studio) sở hữu nhiều đặc thù nghiệp vụ phức tạp mà phương thức ghi chép thủ công hoặc bảng tính rời rạc không thể quản lý hiệu quả.
+Cụ thể, cùng một dòng máy ảnh hoặc ống kính, cửa hàng thường phải quản lý song song hai mức giá là hàng Chính hãng và hàng Nhập khẩu, kèm theo các biến thể màu sắc hoặc bộ kit ống kính khác nhau. Đặc biệt, mảng thiết bị đã qua sử dụng (máy cũ, ống kính cũ) chiếm tỷ trọng doanh thu rất lớn; mỗi chiếc máy cũ lại là một cá thể duy nhất có số serial, số lần chụp (shutter count), phân hạng ngoại hình (Like new, Đẹp, Khá...), thời hạn bảo hành, số ngày bao test và nằm tại một chi nhánh cụ thể. Bên cạnh đó, giá trị mỗi đơn hàng thiết bị nhiếp ảnh thường dao động từ vài triệu đến hơn một trăm triệu đồng, do đó cửa hàng bắt buộc phải áp dụng chính sách đặt cọc trước khi giao hàng nhằm hạn chế rủi ro hủy đơn ảo.
+Từ yêu cầu thực tế đó và định hướng học phần xây dựng ứng dụng Desktop (không phải website) kết nối cơ sở dữ liệu quan hệ, nhóm thực hiện lựa chọn đề tài "Xây dựng phần mềm Desktop bán hàng và quản lý cửa hàng Máy Ảnh Việt Nam bằng Java Swing và MySQL". Phần mềm vận hành độc lập 100% offline trên máy tính Windows, không phụ thuộc kết nối Internet hay dịch vụ đám mây bên thứ ba, giúp đảm bảo tốc độ phản hồi tức thì tại quầy bán hàng (POS) và an toàn toàn vẹn dữ liệu giao dịch.
+
+1.2 Mục tiêu và phạm vi đề tài
+Đề tài hướng tới việc xây dựng một hệ thống phần mềm Desktop hoàn chỉnh bằng công nghệ thuần Java 17 Swing kết hợp cơ sở dữ liệu MySQL/MariaDB qua chuẩn JDBC, đáp ứng các mục tiêu cụ thể sau:
+- Thuần Java Swing & chạy 100% offline: Toàn bộ giao diện được xây dựng bằng thư viện Java Swing kết hợp giao diện phẳng hiện đại FlatLaf 3.5.4 và đồ họa Java2D (biểu đồ doanh thu, bộ biểu tượng vector, mã QR nội bộ). Toàn bộ 205 hình ảnh sản phẩm thực tế được lưu cục bộ trong thư mục desktop-app/assets/images/ và giải mã đa luồng kèm bộ nhớ đệm LRU.
+- Thiết kế CSDL quan hệ chuẩn hóa sâu: Xây dựng cơ sở dữ liệu mayanh_vietnam trên MySQL/MariaDB (Engine InnoDB, bộ mã utf8mb4_unicode_ci) gồm 13 bảng chuẩn hóa đầy đủ khóa chính, khóa ngoại, 4 Trigger tự động hóa nghiệp vụ và 3 Stored Procedure xử lý thống kê và xác nhận tiền cọc.
+- Phân quyền chặt chẽ 4 chế độ truy cập: Hệ thống tự động phân luồng không gian làm việc phù hợp cho Khách vãng lai (Guest), Khách hàng (Customer), Nhân viên bán hàng (Staff) và Quản trị viên (Admin); mật khẩu được băm an toàn bằng thuật toán PBKDF2WithHmacSHA256.
+- Bảo toàn dữ liệu tồn kho bằng ACID Transaction: Áp dụng giao dịch JDBC (setAutoCommit(false)) kết hợp cơ chế khóa dòng SELECT ... FOR UPDATE cho mọi thao tác đặt hàng trực tuyến, bán tại quầy (POS) và hủy đơn hoàn trả tồn kho.
+
+1.3 Đối tượng sử dụng và mô hình nghiệp vụ
+Hệ thống phục vụ đồng thời hai khối nghiệp vụ chính là khối khách hàng mua sắm trực tiếp tại showroom/máy trạm trải nghiệm và khối vận hành quản trị cửa hàng, phân tách rõ ràng qua bốn vai trò:
+- Khách vãng lai (Guest): Truy cập chế độ xem tự do không cần tạo tài khoản; có thể duyệt Trang chủ, tìm kiếm và lọc sản phẩm theo nhiều tiêu chí, xem thông số kỹ thuật và máy cũ tại các chi nhánh, so sánh song song tối đa 3 sản phẩm, thêm vào giỏ hàng cục bộ, đặt hàng và thanh toán cọc qua mã QR mô phỏng offline.
+- Khách hàng đã đăng nhập (Customer): Thừa hưởng toàn bộ tính năng mua sắm của Khách vãng lai, đồng thời được đồng bộ danh sách Yêu thích (wishlists) và Giỏ hàng (cart_items) trực tiếp trên MySQL, theo dõi tiến trình xử lý đơn hàng của mình và cập nhật thông tin hồ sơ cá nhân.
+- Nhân viên cửa hàng (Staff): Thực hiện bán hàng trực tiếp tại quầy (POS) cho cả hàng mới lẫn máy cũ, in hóa đơn ngay trên ứng dụng, xử lý đơn đặt hàng, xác nhận nhận tiền cọc thủ công, xuất báo cáo dạng CSV và tra cứu kho hàng, kho máy cũ, thông tin khách hàng và chi nhánh.
+- Quản trị viên (Admin): Sở hữu toàn quyền quản trị hệ thống: theo dõi Dashboard tổng quan và biểu đồ doanh thu 6/12 tháng, quản lý thêm/sửa/xóa (CRUD) sản phẩm kèm tải ảnh từ máy tính và quản lý biến thể, quản lý kho máy cũ, danh mục cha-con, thương hiệu, chi nhánh và phân quyền tài khoản nhân sự.
+
+1.4 Phân công nhiệm vụ thành viên nhóm
+Đồ án được thực hiện bởi nhóm gồm 02 thành viên thuộc lớp DH23TIN06, Khoa Công nghệ Thông tin, Trường Đại học Nam Cần Thơ. Căn cứ vào năng lực chuyên môn thực tế của từng thành viên — trong đó Đinh Văn Lắm có thế mạnh về lập trình ứng dụng Java Swing và tích hợp hệ thống, còn Huỳnh Phú Quí đảm nhận chuyên sâu công tác phân tích nghiệp vụ, thiết kế cơ sở dữ liệu MySQL, chuẩn hóa dữ liệu mẫu, xây dựng sơ đồ phân tích thiết kế và biên soạn tài liệu kỹ thuật — nhóm đã thống nhất phân chia khối lượng công việc rõ ràng, minh bạch như trình bày tại Bảng 1.1.
+
+Bảng 1.1: Bảng phân công nhiệm vụ chi tiết của các thành viên trong nhóm
+Để đảm bảo hai mảng công việc lập trình và cơ sở dữ liệu — báo cáo khớp nối đồng bộ mà không gây chồng chéo, nhóm xây dựng lộ trình thực hiện trong 06 tuần theo Bảng 1.2.
+
+Bảng 1.2: Kế hoạch và tiến độ thực hiện đồ án theo từng tuần
+
+CHƯƠNG 2: CƠ SỞ LÝ THUYẾT VÀ CÔNG NGHỆ SỬ DỤNG
+
+2.1 Tổng quan ngôn ngữ Java 17 và thư viện Java Swing
+Java 17 (Long-Term Support — LTS) là phiên bản nền tảng ổn định lâu dài của ngôn ngữ lập trình hướng đối tượng Java, cung cấp nhiều cải tiến quan trọng phục vụ phát triển phần mềm doanh nghiệp như lớp bản ghi bất biến (record), biểu thức switch tăng cường, pattern matching cho toán tử instanceof và hiệu năng quản lý bộ nhớ tốt hơn trên máy ảo JVM. Trong đồ án này, Java 17 giúp định nghĩa gọn nhẹ các đối tượng truyền tải dữ liệu như DatabaseConfig, UserSession, OrderResult, DepositStatusResult và DashboardStats mà không cần mã nguồn dư thừa.
+Java Swing là bộ công cụ xây dựng giao diện người dùng đồ họa (GUI) chuẩn thuộc thư viện Java Foundation Classes (JFC). Khác với các thành phần AWT phụ thuộc hệ điều hành, các thành phần Swing (JFrame, JPanel, JDialog, JTable, JTabbedPane, CardLayout...) được vẽ hoàn toàn bằng Java (lightweight components), cho phép tùy biến giao diện sâu bằng API đồ họa Java2D (Graphics2D). Một nguyên tắc cốt lõi của Swing là mô hình đơn luồng trên Event Dispatch Thread (EDT): mọi cập nhật giao diện phải thực hiện trên EDT, trong khi các tác vụ tốn thời gian như truy vấn cơ sở dữ liệu MySQL hay giải mã tệp ảnh kích thước lớn phải được tách sang luồng nền thông qua SwingWorker hoặc ExecutorService để tránh hiện tượng đơ cửa sổ ứng dụng.
+
+2.2 Thư viện giao diện FlatLaf và các thư viện hỗ trợ
+Nhằm khắc phục diện mạo cổ điển mặc định (Metal Look and Feel) của Java Swing truyền thống mà vẫn giữ nguyên kiến trúc thuần Swing gọn nhẹ, dự án tích hợp thư viện FlatLaf phiên bản 3.5.4 cùng các thư viện tiêu chuẩn quản lý qua công cụ build Gradle 8.13 như tổng hợp tại Bảng 2.1.
+
+Bảng 2.1: Danh mục công nghệ, thư viện và công cụ sử dụng trong đồ án
+
+2.3 Hệ quản trị CSDL MySQL / MariaDB và chuẩn kết nối JDBC
+Cơ sở dữ liệu của hệ thống sử dụng bộ máy lưu trữ InnoDB với bộ mã utf8mb4 và đối chiếu utf8mb4_unicode_ci, đảm bảo hỗ trợ đầy đủ ký tự tiếng Việt có dấu, ký hiệu tiền tệ (₫) và ràng buộc toàn vẹn tham chiếu khóa ngoại (Foreign Key Constraints) với các chế độ ON DELETE CASCADE, ON DELETE SET NULL và ON DELETE RESTRICT phù hợp từng quan hệ nghiệp vụ.
+Ở phía ứng dụng Java, mọi thao tác truy vấn được thực thi qua chuẩn JDBC (Java Database Connectivity) với bốn cơ chế kỹ thuật trọng tâm:
+- PreparedStatement tham số hóa: Toàn bộ câu lệnh SELECT, INSERT, UPDATE, DELETE đều truyền tham số qua dấu giữ chỗ (?), loại bỏ hoàn toàn nguy cơ tấn công SQL Injection và cho phép CSDL tái sử dụng kế hoạch thực thi.
+- CallableStatement: Gọi trực tiếp các Stored Procedure lưu tại máy chủ MySQL như sp_get_admin_dashboard_stats và sp_confirm_order_deposit, giúp tập trung logic nghiệp vụ quan trọng ngay tại tầng dữ liệu.
+- Giao dịch ACID và khóa dòng bi quan (Pessimistic Locking): Trong các quy trình nhạy cảm như đặt hàng và bán tại quầy POS, kết nối được chuyển sang chế độ conn.setAutoCommit(false), kết hợp truy vấn SELECT ... FOR UPDATE nhằm khóa bản ghi sản phẩm hoặc máy cũ đang xử lý. Nếu bất kỳ sản phẩm nào không đủ tồn kho hoặc xảy ra lỗi ngoại lệ, hệ thống gọi conn.rollback() để khôi phục nguyên trạng toàn bộ giao dịch.
+- Trigger bảo vệ tính nhất quán dữ liệu: Các Trigger tự động kích hoạt ngay trên máy chủ MySQL khi có thay đổi trên bảng used_units hoặc orders, đảm bảo quy tắc nghiệp vụ (đồng bộ số lượng máy cũ và chặn giao hàng chưa đặt cọc) luôn được thực thi kể cả khi dữ liệu bị tác động từ nhiều điểm truy cập khác nhau.
+
+2.4 Bảo mật mật khẩu bằng thuật toán PBKDF2WithHmacSHA256
+Thay vì lưu mật khẩu dạng văn bản thuần (plaintext) hoặc dùng các hàm băm nhanh không có muối (như MD5, SHA-1) dễ bị dò bằng bảng cầu vồng (rainbow table), hệ thống áp dụng thuật toán dẫn xuất khóa PBKDF2WithHmacSHA256 thuộc gói javax.crypto chuẩn của Java 17.
+Mỗi khi người dùng đăng ký tài khoản, đổi mật khẩu hoặc đặt lại mật khẩu qua OTP, hệ thống sinh một chuỗi muối ngẫu nhiên 16 byte bằng SecureRandom, thực hiện 65.536 vòng lặp băm tạo khóa dài 256 bit và lưu trữ dưới định dạng chuẩn pbkdf2$65536$<salt_hex>$<hash_hex>. Khi đăng nhập hoặc đối chiếu mã OTP 6 chữ số trong bảng password_resets (hiệu lực 5 phút, tối đa 5 lần nhập sai), hệ thống sử dụng hàm MessageDigest.isEqual() hoạt động theo thời gian hằng số (constant-time comparison), ngăn chặn tấn công phân tích thời gian (timing attack) đồng thời duy trì khả năng xác thực nhanh và độc lập hoàn toàn trên môi trường offline.
+
+CHƯƠNG 3: PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG
+
+3.1 Đặc tả yêu cầu chức năng và phi chức năng
+
+3.1.1 Yêu cầu chức năng theo ma trận phân quyền 4 chế độ truy cập
+Hệ thống phân tách chặt chẽ quyền thao tác giao diện và kiểm tra lại quyền ở tầng truy cập dữ liệu (requireAuthenticated(), requireStaffOrAdmin(), requireAdmin() trong DatabaseClient). Chi tiết phân quyền chức năng được tổng hợp tại Bảng 3.1.
+
+Bảng 3.1: Ma trận phân quyền chức năng theo 4 chế độ truy cập
+
+3.1.2 Yêu cầu phi chức năng
+- Hoạt động độc lập 100% offline: Không phụ thuộc máy chủ Internet, không gọi dịch vụ đám mây bên ngoài; có thể chạy trực tiếp trên bất kỳ máy tính Windows cài JDK 17 và MySQL/XAMPP.
+- Độ mượt giao diện và tối ưu bộ nhớ: Giới hạn JVM heap ở mức gọn nhẹ (-Xmx384m), toàn bộ truy vấn SQL chạy qua SwingWorker tránh khóa giao diện, ảnh độ phân giải lớn được tự động thu nhỏ (tối đa cạnh 480px) và quản lý bằng bộ nhớ đệm LRU hai tầng gồm 64 ảnh gốc và 128 biểu tượng thu nhỏ.
+- Tính toàn vẹn dữ liệu giao dịch: Không cho phép bán âm kho hàng mới, không cho phép hai đơn hàng cùng mua một chiếc máy cũ duy nhất, và không cho phép chuyển trạng thái giao hàng khi đơn yêu cầu cọc chưa được xác nhận thanh toán.
+
+3.2 Thiết kế kiến trúc tổng thể phần mềm
+Ứng dụng được tổ chức theo kiến trúc phân tầng rõ ràng gồm ba tầng trong tiến trình JVM (Tầng Trình diễn Swing, Tầng Điều phối & Trạng thái, Tầng Truy cập Dữ liệu JDBC) kết nối xuống hai kho lưu trữ cục bộ trên máy Windows là máy chủ MySQL/MariaDB và kho tệp hình ảnh cục bộ như minh họa tại Hình 3.1.
+
+Hình 3.1: Sơ đồ kiến trúc phân tầng và triển khai hệ thống Desktop Máy Ảnh Việt Nam
+Toàn bộ mã nguồn Java được đặt trong package com.mayanhvietnam.desktop gồm đúng 48 lớp nguồn (10.234 dòng lệnh thực thi), phân chia mạch lạc thành bốn nhóm trách nhiệm như thống kê ở Bảng 3.2.
+
+Bảng 3.2: Tổ chức 48 lớp mã nguồn Java theo 4 nhóm chức năng
+
+3.3 Biểu đồ Use Case và đặc tả ca sử dụng
+Sơ đồ Use Case tổng quát (Hình 3.2) mô tả toàn cảnh tương tác giữa bốn tác nhân (Actor) với hai phân hệ của phần mềm, trong đó thể hiện rõ quan hệ kế thừa giữa Khách hàng kế thừa Khách vãng lai và Quản trị viên kế thừa Nhân viên. Sơ đồ Use Case chi tiết (Hình 3.3) phân rã sâu các quan hệ bắt buộc («include») và mở rộng («extend») trong hai luồng nghiệp vụ trọng yếu là mua sắm — đặt cọc và bán hàng POS — quản lý đơn hàng/kho máy cũ.
+
+Hình 3.2: Sơ đồ Use Case tổng quát hệ thống Phần mềm Desktop Máy Ảnh Việt Nam
+
+Hình 3.3: Sơ đồ Use Case chi tiết phân rã nghiệp vụ Mua sắm, Đặt cọc và Xử lý đơn hàng
+
+Bảng 3.3: Đặc tả tóm tắt các Use Case cốt lõi của hệ thống
+
+3.4 Biểu đồ hoạt động (Activity Diagram)
+Nhằm làm rõ luồng điều phối giữa người dùng, giao diện Java Swing và máy chủ cơ sở dữ liệu MySQL, hai quy trình có ràng buộc dữ liệu nghiêm ngặt nhất được mô hình hóa bằng sơ đồ hoạt động phân luồng (Swimlane Activity Diagram).
+Hình 3.4 mô tả quy trình Đặt hàng và Thanh toán tiền cọc qua mã QR: toàn bộ bước khóa dòng kiểm tra tồn kho, trừ kho, ghi đơn và xóa giỏ hàng được bọc trong một giao dịch duy nhất; nếu xảy ra xung đột tồn kho, Transaction lập tức ROLLBACK và giữ nguyên giỏ hàng để người mua điều chỉnh.
+
+Hình 3.4: Sơ đồ hoạt động phân luồng quy trình Đặt hàng và Thanh toán tiền cọc mã QR
+Hình 3.5 mô tả quy trình Xử lý đơn hàng của Nhân viên và Quản trị viên trên màn hình OrderPanel, nổi bật ở hai cơ chế bảo vệ dữ liệu tự động: (1) Trigger trg_orders_enforce_deposit_before_shipping ngăn chặn thao tác chuyển đơn sang Đang giao hoặc Hoàn tất khi đơn chưa nhận cọc; và (2) thao tác hủy đơn hàng tự động kích hoạt hàm restoreInventoryForOrder() cộng trả tồn kho hàng mới, biến thể và khôi phục trạng thái sẵn bán cho máy cũ.
+
+Hình 3.5: Sơ đồ hoạt động quy trình Xác nhận cọc, Kiểm tra Trigger giao hàng và Hủy đơn hoàn kho
+
+3.5 Biểu đồ tuần tự (Sequence Diagram)
+Các sơ đồ tuần tự dưới đây đặc tả chi tiết trình tự thông điệp trao đổi theo thời gian giữa tác nhân, các đối tượng biên giao diện Swing, tầng truy cập DatabaseClient và các đối tượng trong MySQL.
+
+Hình 3.6: Sơ đồ tuần tự quy trình Đăng nhập, xác thực PBKDF2-SHA256 và phân luồng 4 chế độ
+
+Hình 3.7: Sơ đồ tuần tự Đặt hàng trong Transaction MySQL và xác nhận tiền cọc qua Stored Procedure
+
+Hình 3.8: Sơ đồ tuần tự Bán hàng tại quầy (POS) và cơ chế Trigger đồng bộ tự động kho máy cũ
+
+3.6 Biểu đồ lớp (Class Diagram)
+Sơ đồ lớp chi tiết (Hình 3.9, trình bày trên trang khổ ngang ở trang kế tiếp để đảm bảo độ rõ nét khi in ấn) thể hiện quan hệ hướng đối tượng trong package com.mayanhvietnam.desktop: MainFrame cài đặt giao diện AppContext làm đầu mối cung cấp dịch vụ bất đồng bộ cho lớp trừu tượng FeaturePanel và CrudPanel<T>; toàn bộ logic tương tác CSDL được đóng gói tập trung trong DatabaseClient và cấu hình DatabaseConfig, ánh xạ sạch sẽ sang nhóm 10 lớp thực thể nghiệp vụ.
+
+Hình 3.9: Sơ đồ lớp chi tiết hệ thống Desktop Máy Ảnh Việt Nam (com.mayanhvietnam.desktop)
+
+3.7 Thiết kế cơ sở dữ liệu quan hệ MySQL
+
+3.7.1 Mô hình thực thể kết hợp (ERD) và lược đồ quan hệ 13 bảng
+Cơ sở dữ liệu mayanh_vietnam (định nghĩa tại database/01_schema.sql và nạp dữ liệu thực tế tại database/02_seed_data.sql) được thiết kế đạt chuẩn dạng chuẩn 3 (3NF) nhằm tránh dư thừa dữ liệu, đồng thời lưu ảnh chụp (snapshot) tên sản phẩm và đơn giá tại bảng order_items để bảo toàn lịch sử hóa đơn khi giá bán thay đổi về sau. Vai trò và số lượng bản ghi thực tế của 13 bảng được tổng hợp tại Bảng 3.4, còn sơ đồ thực thể kết hợp (ERD) đầy đủ với ký hiệu Crow's Foot được trình bày trên trang khổ ngang tại Hình 3.10.
+
+Bảng 3.4: Tổng hợp 13 bảng trong cơ sở dữ liệu mayanh_vietnam và số lượng bản ghi thực tế
+Ghi chú (*): Các bảng wishlists, cart_items và password_resets khởi tạo rỗng trong tập dữ liệu mẫu ban đầu và tự phát sinh bản ghi khi người dùng thao tác yêu thích, thêm giỏ hàng hoặc yêu cầu khôi phục mật khẩu OTP trên phần mềm.
+
+Hình 3.10: Sơ đồ thực thể kết hợp (ERD) và lược đồ quan hệ 13 bảng CSDL MySQL mayanh_vietnam
+
+3.7.2 Đặc tả chi tiết cấu trúc các bảng dữ liệu trọng tâm
+Để phục vụ quá trình cài đặt và bảo trì hệ thống, cấu trúc chi tiết các cột, kiểu dữ liệu và ràng buộc của bốn bảng trọng tâm nhất (users, products, used_units, orders) được trình bày lần lượt từ Bảng 3.5 đến Bảng 3.8.
+
+Bảng 3.5: Đặc tả cấu trúc bảng users (Tài khoản người dùng và nhân sự)
+
+Bảng 3.6: Đặc tả cấu trúc bảng products (Danh mục sản phẩm chính)
+
+Bảng 3.7: Đặc tả cấu trúc bảng used_units (Kho máy ảnh & ống kính đã qua sử dụng)
+
+Bảng 3.8: Đặc tả cấu trúc bảng orders (Đơn đặt hàng trực tuyến & POS)
+
+3.7.3 Thiết kế 4 Trigger, 3 Stored Procedure và quy tắc tính tiền cọc
+Một điểm mạnh kỹ thuật của đồ án là chuyển hóa trực tiếp các quy tắc nghiệp vụ trọng yếu thành 4 Trigger và 3 Stored Procedure nằm trong tệp database/01_schema.sql (tổng hợp tại Bảng 3.9). Nhờ vậy, tính đúng đắn của dữ liệu được đảm bảo tuyệt đối ở cấp hệ quản trị cơ sở dữ liệu.
+
+Bảng 3.9: Tổng hợp 4 Trigger và 3 Stored Procedure trong CSDL mayanh_vietnam
+Đối với chính sách đặt cọc chống bom hàng, hệ thống áp dụng biểu tính tiền cọc lũy tiến theo bậc giá trị đơn hàng (cài đặt tại CartPanel.calculateDeposit và gọi đồng nhất khi đặt hàng trực tuyến lẫn POS) như quy định tại Bảng 3.10.
+
+Bảng 3.10: Quy tắc tính tiền cọc lũy tiến theo giá trị đơn hàng
+
+CHƯƠNG 4: CÀI ĐẶT, TRIỂN KHAI VÀ KẾT QUẢ THỰC NGHIỆM
+
+4.1 Môi trường phát triển và cấu trúc tổ chức dự án
+Dự án được tổ chức hoàn toàn gọn sạch chỉ phục vụ phiên bản Desktop thuần Java Swing kết nối MySQL (các tệp thử nghiệm cũ không liên quan được tách biệt hoàn toàn vào thư mục lưu trữ riêng _archive_khong_lien_quan/ và không tham gia biên dịch). Cấu trúc thư mục gốc d:\MayAnh gồm các thành phần chính:
+- desktop-app/: Module Gradle chính chứa 48 tệp nguồn Java trong src/main/java/com/mayanhvietnam/desktop/, bộ kiểm thử tự động JUnit 5 trong src/test/java/ và 205 tệp ảnh sản phẩm thực tế trong assets/images/. Dự án có plugin eclipse để mở trực tiếp trên Eclipse IDE, IntelliJ IDEA hoặc VS Code.
+- database/: Chứa hai kịch bản SQL chuẩn hóa 01_schema.sql (426 dòng) và 02_seed_data.sql (340 dòng), tương thích cả XAMPP MariaDB 10.4+, MySQL 5.7+ và MySQL 8.0+.
+- Các tệp cấu hình và khởi chạy nhanh: local.properties lưu thông số kết nối DB_HOST=127.0.0.1, DB_PORT=3307, DB_NAME=mayanh_vietnam, DB_USER=root; bộ kịch bản start-mysql.bat, import-database.bat và start-app.bat cho phép bật CSDL và khởi động phần mềm chỉ với một thao tác nháy đúp chuột.
+
+4.2 Cài đặt các kỹ thuật trọng tâm trong Java Swing và JDBC
+
+4.2.1 Quản lý giao dịch ACID chống bán vượt tồn kho
+Khi khách hàng nhấn "Đặt hàng ngay" trên CartPanel hoặc nhân viên tạo đơn trên PosPanel, lớp DatabaseClient thực hiện khóa dòng SELECT ... FOR UPDATE trên bảng products, product_variants và used_units bên trong Transaction (conn.setAutoCommit(false)). Cơ chế này đảm bảo ngay cả khi hai phiên làm việc cùng chọn một chiếc máy cũ duy nhất, chỉ phiên khóa trước được phép chuyển is_available = 0 và chốt đơn, còn phiên sau sẽ nhận thông báo ngoại lệ an toàn và tự động rollback.
+
+4.2.2 Gọi Stored Procedure xác nhận cọc và xử lý Trigger MySQL
+Khi khách xác nhận chuyển khoản cọc trên hộp thoại OrderSuccessDialog (có vẽ mã QR chuyển khoản nội bộ bằng Java2D trong lớp QrCodeBox) hoặc nhân viên xác nhận cọc thủ công trên OrderPanel, ứng dụng gọi trực tiếp Stored Procedure sp_confirm_order_deposit qua CallableStatement:
+
+4.2.3 Nạp ảnh cục bộ đa luồng với LRU Cache và đồ họa Java2D
+Lớp ImageStore sử dụng hồ luồng cố định (ExecutorService 4 luồng nền) kết hợp thư viện TwelveMonkeys ImageIO để giải mã mượt mà 205 tệp ảnh định dạng WebP/JPG/PNG cục bộ mà không gây giật khi cuộn lưới sản phẩm trên ShopPanel. Ảnh có cạnh lớn hơn 480px (MAX_DECODED_EDGE = 480) được tự động thu nhỏ trước khi đưa vào bộ nhớ đệm LinkedHashMap LRU hai tầng gồm RAW_CACHE (tối đa 64 ảnh gốc) và ICON_CACHE (tối đa 128 biểu tượng bảng), giúp mức tiêu thụ RAM của ứng dụng luôn ổn định dưới ngưỡng 384 MB. Ngoài ra, hệ thống tự cài đặt lớp NavIcons (vẽ toàn bộ biểu tượng menu vector sắc nét ở mọi độ phân giải), BarChart (vẽ biểu đồ cột doanh thu 6/12 tháng trên DashboardPanel) và QrCodeBox (vẽ mã QR xác định theo mã đơn hàng) hoàn toàn bằng Graphics2D mà không cần thư viện ngoài nặng nề.
+
+4.3 Kết quả giao diện các màn hình chức năng
+Các hình chụp dưới đây được ghi nhận trực tiếp từ phần mềm Desktop Máy Ảnh Việt Nam khi vận hành thực tế trên Windows với JDK 17, FlatLaf 3.5.4 và cơ sở dữ liệu MySQL mayanh_vietnam (127.0.0.1:3307). Toàn bộ 08 màn hình giao diện rộng (1366×820 px) được trình bày trên các trang khổ ngang A4 riêng biệt để đảm bảo chữ, bảng dữ liệu và hình ảnh sản phẩm hiển thị lớn và sắc nét khi in ấn.
+
+4.3.1 Giao diện phân hệ Xác thực và Khách hàng (Guest & Customer)
+Màn hình khởi động (Hình 4.1) thiết kế bố cục chia đôi hiện đại gồm khung giới thiệu thương hiệu tông tối Obsidian bên trái (họa tiết vòng khẩu độ ống kính vẽ bằng Java2D) và khu vực đăng nhập / đăng ký khách hàng kèm nút Quên mật khẩu (OTP) và nút truy cập nhanh chế độ Khách vãng lai bên phải. Sau khi đăng nhập hoặc chọn chế độ Khách vãng lai, Giao diện Trang chủ (Hình 4.2) hiển thị thanh điều hướng tối bên trái, thanh trạng thái vai trò và nút So sánh sản phẩm ở góc trên, cùng khu vực Hero Banner tự động chuyển slide sản phẩm nổi bật và các kệ Flash Sale có bộ đếm ngược thời gian thực.
+Màn hình Cửa hàng (Hình 4.3) nạp toàn bộ 77 sản phẩm đang mở bán kèm ảnh thực tế cục bộ, cung cấp thanh tìm kiếm tức thì theo tên/SKU/hãng và 7 bộ lọc phối hợp (loại sản phẩm, danh mục, thương hiệu, dòng chi tiết sub_type, khoảng giá, tình trạng mới/cũ/Flash Sale và sản phẩm yêu thích). Khi bấm xem chi tiết bất kỳ sản phẩm nào, Hộp thoại Chi tiết sản phẩm (Hình 4.4) hiển thị đầy đủ thư viện ảnh nhiều góc chụp, chức năng phóng to ảnh và mở Video đánh giá, chuyển đổi giá Chính hãng/Nhập khẩu, chọn biến thể màu/kit, 4 tab thông tin chi tiết (Tổng quan, Thông số kỹ thuật từ specs_json, Trong hộp gồm có và danh sách Máy cũ có sẵn tại từng chi nhánh). Các màn hình rộng này được trình bày lần lượt ở bốn trang khổ ngang tiếp theo.
+
+Hình 4.1: Màn hình Đăng nhập, Đăng ký tài khoản và chế độ Khách vãng lai
+
+Hình 4.2: Giao diện Trang chủ Khách hàng với Hero Banner tự chạy và kệ Flash Sale
+
+Hình 4.3: Màn hình Cửa hàng với lưới 77 sản phẩm đang bán và bộ lọc đa tiêu chí
+
+Hình 4.4: Hộp thoại Chi tiết sản phẩm (thư viện ảnh, thông số kỹ thuật, máy cũ sẵn hàng)
+Bên cạnh các màn hình duyệt sản phẩm rộng, hệ thống cung cấp hai hộp thoại tương tác nghiệp vụ quan trọng gồm Hộp thoại Đặt hàng thành công & Thanh toán tiền cọc qua mã QR nội bộ vẽ bằng Java2D (Hình 4.5 — cho phép đối chiếu số tiền cọc quy định, bấm xác nhận chuyển khoản cọc gọi Stored Procedure sp_confirm_order_deposit) và Hộp thoại Khôi phục mật khẩu 2 bước gửi mã OTP 6 chữ số về hộp thư Gmail qua Jakarta Mail SMTP (Hình 4.6 — hiệu lực 5 phút, giới hạn tối đa 5 lần nhập sai, lưu băm PBKDF2 trên bảng password_resets, không lộ mã OTP trên giao diện).
+
+Hình 4.5: Hộp thoại Đặt hàng thành công và Thanh toán tiền cọc bằng mã QR nội bộ (Java2D)
+
+Hình 4.6: Hộp thoại Quên mật khẩu — Bước 2 nhập mã OTP nhận từ Gmail và đặt mật khẩu mới
+
+4.3.2 Giao diện phân hệ Nhân viên và Quản trị viên (Staff & Admin)
+Đối với vai trò Quản trị viên, Màn hình Tổng quan (Hình 4.7) hiển thị 6 thẻ KPI lấy trực tiếp từ Stored Procedure sp_get_admin_dashboard_stats (Doanh thu đã cọc 236,7 triệu ₫, 11 đơn hàng, 4 đơn chờ xác nhận, 77 sản phẩm đang bán, 73 máy cũ có sẵn, 0 sản phẩm sắp hết hàng), biểu đồ cột doanh thu theo tháng vẽ bằng Java2D (chuyển đổi 6/12 tháng), bảng Top 5 sản phẩm bán chạy và danh sách đơn hàng mới nhất. Trong tác vụ bán trực tiếp, Màn hình Bán hàng tại quầy POS (Hình 4.8) chia đôi trực quan giữa kho tra cứu nhanh hai tab (77 mẫu hàng mới và 73 máy cũ) với phiếu bán hàng hỗ trợ chọn khách sẵn có, tích thu đủ tiền tại quầy và in hóa đơn ngay sau khi chốt đơn.
+Màn hình Quản lý đơn hàng (Hình 4.9) cho phép Nhân viên và Quản trị viên tìm kiếm, lọc theo 5 trạng thái đơn, xem đầy đủ mã đơn và bảng sản phẩm chi tiết, xác nhận đã nhận tiền cọc thủ công, chuyển trạng thái giao hàng/hoàn tất (được bảo vệ bởi Trigger), hủy đơn hoàn tồn kho, in hóa đơn và xuất dữ liệu ra tệp CSV. Cuối cùng, Màn hình Quản lý kho Máy cũ (Hình 4.10) hiển thị chi tiết toàn bộ 83 máy cũ (73 máy còn sẵn với tổng giá trị 865.780.000 ₫), hỗ trợ lọc theo chi nhánh và trạng thái bán, thêm/sửa/xóa hoặc đổi trạng thái bán tức thì kèm tự động đồng bộ lại thống kê sản phẩm nhờ 3 Trigger trên MySQL. Cả bốn màn hình quản trị rộng này được phóng lớn trên bốn trang khổ ngang kế tiếp.
+
+Hình 4.7: Màn hình Tổng quan Quản trị viên (Dashboard KPI, Biểu đồ doanh thu & Top 5 bán chạy)
+
+Hình 4.8: Màn hình Bán hàng tại quầy (POS) hỗ trợ cả hàng mới, máy cũ và in hóa đơn
+
+Hình 4.9: Màn hình Quản lý đơn hàng, xem chi tiết sản phẩm, xác nhận tiền cọc và xuất CSV
+
+Hình 4.10: Màn hình Quản lý kho Máy cũ theo chi nhánh, phân hạng ngoại hình, số serial và số shot
+
+4.4 Kiểm thử hệ thống và đánh giá kết quả
+Nhóm đã thực hiện kiểm thử ở cả hai cấp độ: (1) Kiểm thử tự động bằng JUnit Jupiter 5.11.4 chạy trực tiếp qua lệnh gradlew.bat test trên tệp DesktopVerificationTest.java gồm 10 nhóm ca kiểm thử đơn vị và tích hợp thực trên máy chủ MySQL mayanh_vietnam (tự động hoàn tác dữ liệu thử nghiệm sau khi chạy); và (2) Kiểm thử nghiệm thu giao diện (UAT) trên cả 4 vai trò người dùng. Kết quả 15 ca kiểm thử tiêu biểu được tổng hợp tại Bảng 4.1 (toàn bộ đạt 15/15 ca, tỷ lệ thành công 100%).
+
+Bảng 4.1: Kết quả kiểm thử tự động (JUnit 5) và kiểm thử nghiệm thu chức năng (UAT)
+
+CHƯƠNG 5: KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
+
+5.1 Kết quả đạt được
+Sau quá trình phân tích, thiết kế, cài đặt và kiểm thử nghiêm túc với sự phối hợp rõ ràng giữa hai thành viên, nhóm đã hoàn thành trọn vẹn mục tiêu đề ra của đồ án "Xây dựng phần mềm Desktop bán hàng và quản lý cửa hàng Máy Ảnh Việt Nam bằng Java Swing và MySQL":
+- Hoàn thiện ứng dụng Desktop thuần Java 17 Swing: Gồm 48 tệp mã nguồn Java (10.234 dòng lệnh thực thi) tích hợp FlatLaf 3.5.4, Java2D và Jakarta Mail (Gmail SMTP gửi OTP khôi phục mật khẩu), đóng gói chạy 1 chạm bằng start-app.bat và mở trực tiếp được trên Eclipse/IntelliJ/VS Code.
+- Hoàn thiện cơ sở dữ liệu MySQL chuẩn hóa và dữ liệu thực tế phong phú: Gồm 13 bảng chuẩn 3NF, 4 Trigger nghiệp vụ, 3 Stored Procedure cùng dữ liệu mẫu phong phú (101 sản phẩm, 83 máy cũ, 24 danh mục, 41 thương hiệu, 5 chi nhánh, 11 đơn hàng mẫu và 205 ảnh sản phẩm cục bộ).
+- Đáp ứng đầy đủ nghiệp vụ đặc thù ngành thiết bị nhiếp ảnh: Hỗ trợ 4 chế độ phân quyền, đầy đủ vòng đời mật khẩu (Đăng ký, Quên/Đặt lại mật khẩu OTP 6 số, Đổi mật khẩu, Admin tạo tài khoản & đặt lại mật khẩu), giá kép Chính hãng/Nhập khẩu, biến thể sản phẩm, quản lý từng chiếc máy cũ theo serial/số shot/chi nhánh, so sánh tối đa 3 sản phẩm, bán hàng POS, đặt cọc QR và tự hủy đơn chờ hoàn kho trong ACID Transaction.
+- Kiểm chứng tin cậy bằng kiểm thử tự động: Bộ kiểm thử JUnit 5 (DesktopVerificationTest, 10 nhóm test) vượt qua 100% các kịch bản đơn vị và tích hợp trực tiếp trên CSDL MySQL thực tế, đồng thời rà soát và khắc phục triệt để các lỗi giao diện và ràng buộc dữ liệu giá bán.
+
+5.2 Hạn chế của đề tài
+Bên cạnh những kết quả đạt được, do giới hạn về thời gian thực hiện đồ án học phần và điều kiện thiết bị phần cứng, hệ thống vẫn còn một số hạn chế nhất định:
+- Thanh toán QR ở mức mô phỏng nội bộ: Hộp thoại thanh toán cọc mã QR hiện hoạt động 100% offline theo cơ chế bấm xác nhận nội bộ (hoặc nhân viên xác nhận thủ công), chưa kết nối trực tiếp API đối soát biến động số dư tự động (Webhook) của ngân hàng thực tế.
+- In hóa đơn chuẩn văn bản hệ thống: Chức năng in hóa đơn POS hiện sử dụng chuẩn in của Java Swing (JTextArea.print), chưa tích hợp bộ lệnh điều khiển chuyên dụng ESC/POS cho máy in hóa đơn nhiệt khổ 80mm và máy quét mã vạch serial cầm tay.
+- Phạm vi triển khai cục bộ / mạng LAN: Hệ thống tối ưu cho mô hình máy đơn hoặc mạng nội bộ cửa hàng (cùng trỏ về một máy chủ MySQL LAN), chưa xây dựng tầng đồng bộ thời gian thực đa chi nhánh qua Internet.
+
+5.3 Hướng phát triển trong tương lai
+Để phần mềm có thể đưa vào vận hành thương mại thực tế tại chuỗi cửa hàng thiết bị nhiếp ảnh quy mô lớn hơn, nhóm đề xuất các hướng mở rộng tiếp theo:
+- Tích hợp phần cứng bán lẻ chuyên dụng: Kết nối máy quét mã vạch Barcode/QR đọc nhanh số SKU và serial máy cũ tại quầy POS, cùng giao thức in hóa đơn nhiệt ESC/POS khổ 58mm/80mm.
+- Bổ sung phân hệ Bảo hành và Thu cũ đổi mới (Trade-in): Theo dõi lịch sử tiếp nhận sửa chữa, bảo hành theo số serial và quy trình định giá thu mua máy cũ trực tiếp từ khách hàng để tự động nhập vào bảng used_units.
+- Sao lưu tự động và mở rộng đối soát thanh toán: Xây dựng lịch sao lưu tự động (mysqldump) định kỳ hàng ngày, báo cáo lợi nhuận gộp theo từng chi nhánh và tùy chọn kết nối chuẩn VietQR khi cửa hàng có mạng Internet.
+
+TÀI LIỆU THAM KHẢO
+
+Tài liệu tiếng Việt
+[1] Nguyễn Văn Ba (2015), Phân tích và Thiết kế Hệ thống Thông tin, Nhà xuất bản Đại học Quốc gia Hà Nội.
+[2] Đặng Văn Đức (2018), Phân tích thiết kế hướng đối tượng bằng UML, Nhà xuất bản Giáo dục Việt Nam.
+[3] Trường Đại học Nam Cần Thơ (2016), Quyết định số 309/QĐ-ĐHNCT ngày 08/12/2016 về việc ban hành Quy định trình bày chuyên đề, tiểu luận, khóa luận tốt nghiệp và đồ án tốt nghiệp, Cần Thơ.
+[4] Lê Tiến Vương (2016), Nhập môn Cơ sở dữ liệu quan hệ, Nhà xuất bản Khoa học và Kỹ thuật.
+
+Tài liệu tiếng Anh
+[5] FormDev Software GmbH (2025), FlatLaf — Flat Look and Feel for Java Swing Desktop Applications (Version 3.5.4), https://www.formdev.com/flatlaf/.
+[6] MariaDB Foundation (2024), MariaDB 10.4 Knowledge Base — InnoDB Storage Engine and Locking Reads (SELECT ... FOR UPDATE), https://mariadb.com/kb/en/.
+[7] Moriarty, K., Kaliski, B., & Rusch, A. (2017), PKCS #5: Password-Based Cryptography Specification Version 2.1 (RFC 8018 / PBKDF2WithHmacSHA256), Internet Engineering Task Force.
+[8] Object Management Group (OMG) (2017), OMG Unified Modeling Language (OMG UML) Specification, Version 2.5.1, https://www.omg.org/spec/UML/.
+[9] Oracle Corporation (2024), Java Platform, Standard Edition 17 API Specification & Creating a GUI with Swing Tutorial, https://docs.oracle.com/en/java/javase/17/.
+[10] Oracle Corporation (2024), MySQL 8.0 / Connector/J 8.4 Developer Guide (JDBC 4.3, Transactions, Triggers and Stored Routines), https://dev.mysql.com/doc/.
+
+PHỤ LỤC: HƯỚNG DẪN CÀI ĐẶT, KHỞI CHẠY VÀ TÀI KHOẢN DEMO
+
+A.1 Yêu cầu môi trường và các bước triển khai nhanh
+- Bước 1 — Cài đặt môi trường: Cài đặt Java Development Kit (JDK) phiên bản 17 trở lên và XAMPP (hoặc MySQL Server 5.7 / 8.0 / MariaDB 10.4+).
+- Bước 2 — Khởi động MySQL và nạp CSDL: Tại thư mục gốc đồ án d:\MayAnh, chạy tệp start-mysql.bat để bật XAMPP MySQL ở cổng 3307 (hoặc bật MySQL trên cổng 3306 và chỉnh DB_PORT trong tệp local.properties), sau đó chạy import-database.bat để nạp tự động database/01_schema.sql và database/02_seed_data.sql.
+- Bước 3 — Khởi chạy ứng dụng 1 chạm: Nháy đúp chuột vào tệp start-app.bat (hoặc chạy lệnh .\gradlew.bat run --no-daemon trong PowerShell). Để mở mã nguồn bằng Eclipse IDE, chọn File -> Import -> Gradle -> Existing Gradle Project -> chọn thư mục desktop-app -> chọn JDK 17 -> chạy lớp DesktopApplication.java.
+
+A.2 Danh sách tài khoản đăng nhập thử nghiệm (Demo)
+Tất cả các tài khoản mẫu trong cơ sở dữ liệu mayanh_vietnam đều được băm mật khẩu chuẩn PBKDF2-SHA256 với mật khẩu dùng chung là 123456 nhằm thuận tiện cho việc kiểm tra và đánh giá đồ án theo Bảng A.1.
+
+Bảng A.1: Danh sách tài khoản thử nghiệm theo 4 chế độ truy cập

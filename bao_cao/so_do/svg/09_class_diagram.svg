@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="1050" viewBox="0 0 1480 1050">
+  <defs>
+    <marker id="arrow-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#222222" stroke-width="1.3"/>
+    </marker>
+    <marker id="arrow-solid" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 10 5 L 1 9 Z" fill="#222222"/>
+    </marker>
+    <marker id="gen-hollow" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="12" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 13 6 L 1 11 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    </marker>
+    <marker id="comp-diamond" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#222222" stroke="#222222" stroke-width="1.1"/>
+    </marker>
+    <marker id="agg-diamond" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+    </marker>
+    <!-- Crow's foot markers for ERD -->
+    <marker id="cf-one" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <line x1="8" y1="2" x2="8" y2="12" stroke="#334155" stroke-width="1.5"/>
+      <line x1="11" y1="2" x2="11" y2="12" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="cf-zero-one" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="14" markerHeight="11" orient="auto-start-reverse">
+      <circle cx="5" cy="7" r="3.2" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+      <line x1="12" y1="2" x2="12" y2="12" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="cf-many" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="14" markerHeight="11" orient="auto-start-reverse">
+      <circle cx="4.5" cy="7" r="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+      <line x1="9" y1="7" x2="16" y2="2" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="7" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="12" stroke="#334155" stroke-width="1.4"/>
+    </marker>
+    <marker id="cf-one-many" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="14" markerHeight="11" orient="auto-start-reverse">
+      <line x1="6" y1="2" x2="6" y2="12" stroke="#334155" stroke-width="1.5"/>
+      <line x1="9" y1="7" x2="16" y2="2" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="7" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="12" stroke="#334155" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="1480" height="1050" fill="#FFFFFF"/>
+  
+    <rect x="16" y="16" width="1448" height="1018" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    <polygon points="16,16 658.2,16 658.2,32 648.2,42 16,42" fill="#F3F5F8" stroke="#222222" stroke-width="1.2"/>
+    <text x="26" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">class Sơ đồ Lớp chi tiết — Package com.mayanhvietnam.desktop (Java 17 Swing + JDBC)</text>
+    
+<rect x="30" y="54" width="1420" height="298" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="42" y="72" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#475569">Tầng Giao diện (Swing Presentation Layer)</text>
+<rect x="30" y="366" width="1420" height="264" fill="#FDFDF9" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="42" y="384" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#475569">Tầng Dịch vụ, Trạng thái &amp; Truy cập CSDL (Service, State &amp; JDBC Layer)</text>
+<rect x="30" y="644" width="1420" height="374" fill="#FAFBFD" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="5,4"/>
+<text x="42" y="662" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#475569">Tầng Thực thể Nghiệp vụ (Domain Entity Models)</text>
+<line x1="243" y1="120" x2="290" y2="120" stroke="#222222" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arrow-open)"/>
+<line x1="540" y1="145" x2="592" y2="145" stroke="#222222" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#gen-hollow)"/>
+<line x1="865" y1="145" x2="807" y2="145" stroke="#222222" stroke-width="1.2" marker-end="url(#arrow-open)"/>
+<line x1="1135" y1="145" x2="1080" y2="145" stroke="#222222" stroke-width="1.2" marker-end="url(#gen-hollow)"/>
+<polyline points="772,246 772,226 972,226 972,217.0" fill="none" stroke="#222222" stroke-width="1.2" marker-end="url(#gen-hollow)"/>
+<polyline points="1018,246 1018,226 972,226" fill="none" stroke="#222222" stroke-width="1.2"/>
+<line x1="1280" y1="246" x2="1280" y2="232.0" stroke="#222222" stroke-width="1.2" marker-end="url(#gen-hollow)"/>
+<line x1="340" y1="470" x2="288" y2="470" stroke="#222222" stroke-width="1.2" marker-end="url(#arrow-open)"/>
+<line x1="730" y1="470" x2="780" y2="470" stroke="#222222" stroke-width="1.2" marker-end="url(#arrow-open)"/>
+<polyline points="415,246 415,392" fill="none" stroke="#222222" stroke-width="1.2" marker-end="url(#arrow-open)"/>
+<text x="422" y="340" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#334155">1</text>
+<line x1="223" y1="735" x2="275" y2="735" stroke="#222222" stroke-width="1.2"/>
+<text x="230" y="728" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">1</text><text x="252" y="728" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">0..*</text>
+<line x1="223" y1="870" x2="275" y2="870" stroke="#222222" stroke-width="1.2"/>
+<text x="230" y="863" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">1</text><text x="252" y="863" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">0..*</text>
+<line x1="525" y1="735" x2="575" y2="735" stroke="#222222" stroke-width="1.2" marker-start="url(#comp-diamond)"/>
+<text x="550" y="728" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">0..*</text>
+<line x1="525" y1="875" x2="575" y2="875" stroke="#222222" stroke-width="1.2" marker-start="url(#agg-diamond)"/>
+<text x="550" y="868" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">0..*</text>
+<line x1="822" y1="885" x2="775" y2="885" stroke="#222222" stroke-width="1.2"/>
+<text x="808" y="878" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">1</text><text x="780" y="878" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">0..*</text>
+<line x1="1226" y1="745" x2="1272" y2="745" stroke="#222222" stroke-width="1.2" marker-start="url(#comp-diamond)"/>
+<text x="1250" y="736" font-family="Segoe UI, Arial, sans-serif" font-size="9.5">1..*</text>
+<line x1="1130" y1="912" x2="1130" y2="854.0" stroke="#222222" stroke-width="1.25"/>
+<text x="1138" y="868.0" font-family="Segoe UI, Arial, sans-serif" font-size="10">0..*</text><text x="1138" y="905" font-family="Segoe UI, Arial, sans-serif" font-size="10">0..1</text>
+<line x1="400" y1="620" x2="400" y2="678" stroke="#475569" stroke-width="1.25" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<text x="408" y="657" font-family="Segoe UI, Arial, sans-serif" font-size="10" font-style="italic" fill="#475569">«CRUD / map»</text>
+<rect x="48" y="86" width="195" height="76.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="48" y="86" width="195" height="36" fill="#E6EEF7" stroke="#222222" stroke-width="1.3"/>
+<text x="145.5" y="99.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«entry»</text>
+<text x="145.5" y="115" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">DesktopApplication</text>
+<line x1="48" y1="122" x2="243" y2="122" stroke="#222222" stroke-width="1.1"/>
+<text x="55" y="136.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ main(args: String[]): void</text>
+<text x="55" y="151.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ installModernTheme(): void</text>
+<rect x="290" y="86" width="250" height="176.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="290" y="86" width="250" height="36" fill="#E6EEF7" stroke="#222222" stroke-width="1.3"/>
+<text x="415.0" y="99.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«JFrame»</text>
+<text x="415.0" y="115" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">MainFrame</text>
+<text x="297" y="136.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- client: DatabaseClient</text>
+<text x="297" y="151.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- store: StoreState</text>
+<text x="297" y="166.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- session: UserSession</text>
+<text x="297" y="181.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- panels: Map&lt;String, FeaturePanel&gt;</text>
+<line x1="290" y1="192.0" x2="540" y2="192.0" stroke="#222222" stroke-width="1.1"/>
+<text x="297" y="206.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ openWorkspace(): void</text>
+<text x="297" y="221.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ runAsync(msg, task, ok): void</text>
+<text x="297" y="236.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ navigate(screenKey: String): void</text>
+<text x="297" y="251.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ openCompare(): void</text>
+<rect x="592" y="86" width="215" height="136.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="592" y="86" width="215" height="36" fill="#E6EEF7" stroke="#222222" stroke-width="1.3"/>
+<text x="699.5" y="99.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«interface»</text>
+<text x="699.5" y="115" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" font-style="italic" fill="#111111" text-anchor="middle">AppContext</text>
+<line x1="592" y1="122" x2="807" y2="122" stroke="#222222" stroke-width="1.1"/>
+<text x="599" y="136.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ client(): DatabaseClient</text>
+<text x="599" y="151.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ session(): UserSession</text>
+<text x="599" y="166.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ store(): StoreState</text>
+<text x="599" y="181.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ runAsync(...): void</text>
+<text x="599" y="196.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ navigate(key: String): void</text>
+<text x="599" y="211.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ dataChanged(): void</text>
+<rect x="865" y="86" width="215" height="131.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="865" y="86" width="215" height="36" fill="#E6EEF7" stroke="#222222" stroke-width="1.3"/>
+<text x="972.5" y="99.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«abstract · JPanel»</text>
+<text x="972.5" y="115" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" font-style="italic" fill="#111111" text-anchor="middle">FeaturePanel</text>
+<text x="872" y="136.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B"># ctx: AppContext</text>
+<text x="872" y="151.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B"># stale: boolean</text>
+<line x1="865" y1="162.0" x2="1080" y2="162.0" stroke="#222222" stroke-width="1.1"/>
+<text x="872" y="176.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ onShown(): void</text>
+<text x="872" y="191.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ markStale(): void</text>
+<text x="872" y="206.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B"># reload(): void</text>
+<rect x="1135" y="86" width="290" height="146.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="1135" y="86" width="290" height="36" fill="#E6EEF7" stroke="#222222" stroke-width="1.3"/>
+<text x="1280.0" y="99.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«abstract · FeaturePanel»</text>
+<text x="1280.0" y="115" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" font-style="italic" fill="#111111" text-anchor="middle">CrudPanel&lt;T&gt;</text>
+<text x="1142" y="136.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B"># model: ListTableModel&lt;T&gt;</text>
+<text x="1142" y="151.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B"># table: JTable</text>
+<text x="1142" y="166.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B"># sorter: TableRowSorter</text>
+<line x1="1135" y1="177.0" x2="1425" y2="177.0" stroke="#222222" stroke-width="1.1"/>
+<text x="1142" y="191.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B"># fetchRows(): List&lt;T&gt;</text>
+<text x="1142" y="206.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B"># openEditor(item: T): void</text>
+<text x="1142" y="221.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B"># deleteItem(item: T): void</text>
+<rect x="636" y="246" width="236" height="116.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="636" y="246" width="236" height="36" fill="#FFFCE8" stroke="#222222" stroke-width="1.3"/>
+<text x="754.0" y="259.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«Swing Panels · Shopper &amp; Auth»</text>
+<text x="754.0" y="275" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">HomePanel / ShopPanel / CartPanel</text>
+<text x="643" y="296.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ MyOrdersPanel, StoreBranchesPanel</text>
+<text x="643" y="311.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ ProductDetailDialog, CompareDialog</text>
+<text x="643" y="326.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ OrderSuccessDialog, ForgotPasswordDialog</text>
+<line x1="636" y1="337.0" x2="872" y2="337.0" stroke="#222222" stroke-width="1.1"/>
+<text x="643" y="351.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ calculateDeposit(total: long): long</text>
+<rect x="886" y="246" width="250" height="116.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="886" y="246" width="250" height="36" fill="#FFFCE8" stroke="#222222" stroke-width="1.3"/>
+<text x="1011.0" y="259.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«Swing Panels · Ops &amp; Admin»</text>
+<text x="1011.0" y="275" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">DashboardPanel / PosPanel / OrderPanel</text>
+<text x="893" y="296.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ ProductPanel, ProductDialog</text>
+<text x="893" y="311.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ UsedUnitsPanel, CustomerPanel</text>
+<text x="893" y="326.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ BarChart (Java2D), NavIcons</text>
+<line x1="886" y1="337.0" x2="1136" y2="337.0" stroke="#222222" stroke-width="1.1"/>
+<text x="893" y="351.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ reload(): void</text>
+<rect x="1152" y="246" width="282" height="116.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="1152" y="246" width="282" height="36" fill="#FFFCE8" stroke="#222222" stroke-width="1.3"/>
+<text x="1293.0" y="259.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«CrudPanel Subclasses»</text>
+<text x="1293.0" y="275" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">CategoryPanel / BrandPanel / BranchPanel</text>
+<text x="1159" y="296.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ FormDialog (hộp thoại nhập liệu)</text>
+<text x="1159" y="311.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ Ui (RoundedPanel, PillLabel, Money)</text>
+<line x1="1152" y1="322.0" x2="1434" y2="322.0" stroke="#222222" stroke-width="1.1"/>
+<text x="1159" y="336.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ fetchRows(): List&lt;T&gt;</text>
+<text x="1159" y="351.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ openEditor(item: T): void</text>
+<rect x="48" y="405" width="240" height="146.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="48" y="405" width="240" height="36" fill="#FFF9DB" stroke="#222222" stroke-width="1.3"/>
+<text x="168.0" y="418.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«record»</text>
+<text x="168.0" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">DatabaseConfig</text>
+<text x="55" y="455.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ host: String, port: int</text>
+<text x="55" y="470.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ database: String, user: String</text>
+<text x="55" y="485.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ assetsBaseDir: Path</text>
+<line x1="48" y1="496.0" x2="288" y2="496.0" stroke="#222222" stroke-width="1.1"/>
+<text x="55" y="510.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ load(): DatabaseConfig</text>
+<text x="55" y="525.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ jdbcUrl(): String</text>
+<text x="55" y="540.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ resolveAssetPath(p: String): Path</text>
+<rect x="340" y="386" width="390" height="236.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="340" y="386" width="390" height="36" fill="#FFF9DB" stroke="#222222" stroke-width="1.3"/>
+<text x="535.0" y="399.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«service · JDBC»</text>
+<text x="535.0" y="415" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">DatabaseClient</text>
+<text x="347" y="436.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- config: DatabaseConfig</text>
+<text x="347" y="451.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- session: UserSession</text>
+<text x="347" y="466.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- gson: Gson</text>
+<text x="347" y="481.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- PBKDF2_ITERATIONS = 65536</text>
+<line x1="340" y1="492.0" x2="730" y2="492.0" stroke="#222222" stroke-width="1.1"/>
+<text x="347" y="506.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ signIn / signUp / changePassword(...)</text>
+<text x="347" y="521.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ requestPasswordReset / resetPasswordWithOtp(...)</text>
+<text x="347" y="536.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ adminCreateUser / adminResetUserPassword(...)</text>
+<text x="347" y="551.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ loadActiveProducts() / saveProduct(p): void</text>
+<text x="347" y="566.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ placeOrder / createPosOrder [ACID Transaction]</text>
+<text x="347" y="581.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ confirmQrDeposit(code, token): DepositStatusResult</text>
+<text x="347" y="596.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ updateOrderStatus / cancelMyOrder [Hoàn kho]</text>
+<text x="347" y="611.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ loadDashboardStats(): DashboardStats [SP]</text>
+<rect x="780" y="405" width="200" height="161.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="780" y="405" width="200" height="36" fill="#FFF9DB" stroke="#222222" stroke-width="1.3"/>
+<text x="880.0" y="418.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«record»</text>
+<text x="880.0" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">UserSession</text>
+<text x="787" y="455.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ userId: String</text>
+<text x="787" y="470.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ email: String</text>
+<text x="787" y="485.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ fullName: String</text>
+<text x="787" y="500.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ role: String</text>
+<line x1="780" y1="511.0" x2="980" y2="511.0" stroke="#222222" stroke-width="1.1"/>
+<text x="787" y="525.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ guest(): UserSession</text>
+<text x="787" y="540.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ isAdmin() / isStaff(): boolean</text>
+<text x="787" y="555.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ isShopper(): boolean</text>
+<rect x="1015" y="405" width="205" height="161.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="1015" y="405" width="205" height="36" fill="#FFF9DB" stroke="#222222" stroke-width="1.3"/>
+<text x="1117.5" y="418.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«state»</text>
+<text x="1117.5" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">StoreState</text>
+<text x="1022" y="455.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- compareIds: List&lt;Long&gt;</text>
+<text x="1022" y="470.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- recentlyViewedIds: List&lt;Long&gt;</text>
+<text x="1022" y="485.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- guestWishlist: Set&lt;Long&gt;</text>
+<text x="1022" y="500.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- guestCart: List&lt;CartItem&gt;</text>
+<line x1="1015" y1="511.0" x2="1220" y2="511.0" stroke="#222222" stroke-width="1.1"/>
+<text x="1022" y="525.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ toggleCompare(id): boolean</text>
+<text x="1022" y="540.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ recordViewed(id): void</text>
+<text x="1022" y="555.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ addGuestCartNew/Used(...): void</text>
+<rect x="1242" y="405" width="192" height="161.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="1242" y="405" width="192" height="36" fill="#FFF9DB" stroke="#222222" stroke-width="1.3"/>
+<text x="1338.0" y="418.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«cache»</text>
+<text x="1338.0" y="434" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">ImageStore</text>
+<text x="1249" y="455.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- RAW_CACHE: LRU(64)</text>
+<text x="1249" y="470.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- ICON_CACHE: LRU(128)</text>
+<text x="1249" y="485.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- MAX_DECODED_EDGE = 480</text>
+<text x="1249" y="500.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">- POOL: ExecutorService(4)</text>
+<line x1="1242" y1="511.0" x2="1434" y2="511.0" stroke="#222222" stroke-width="1.1"/>
+<text x="1249" y="525.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ load(url, cb): void</text>
+<text x="1249" y="540.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ tableThumb(url, sz, cb)</text>
+<text x="1249" y="555.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ downscaleIfLarge(src)</text>
+<rect x="48" y="678" width="175" height="121.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="48" y="678" width="175" height="36" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<text x="135.5" y="691.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«entity»</text>
+<text x="135.5" y="707" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">Category</text>
+<text x="55" y="728.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ id: long</text>
+<text x="55" y="743.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ parentId: Long</text>
+<text x="55" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ name: String</text>
+<text x="55" y="773.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ slug: String</text>
+<text x="55" y="788.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ isActive: boolean</text>
+<rect x="48" y="825" width="175" height="121.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="48" y="825" width="175" height="36" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<text x="135.5" y="838.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«entity»</text>
+<text x="135.5" y="854" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">Brand</text>
+<text x="55" y="875.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ id: long</text>
+<text x="55" y="890.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ name: String</text>
+<text x="55" y="905.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ slug: String</text>
+<text x="55" y="920.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ country: String</text>
+<text x="55" y="935.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ isActive: boolean</text>
+<rect x="275" y="678" width="250" height="236.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="275" y="678" width="250" height="36" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<text x="400.0" y="691.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«entity»</text>
+<text x="400.0" y="707" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">Product</text>
+<text x="282" y="728.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ id: long, sku: String</text>
+<text x="282" y="743.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ name: String, slug: String</text>
+<text x="282" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ categoryId: long, brandId: long</text>
+<text x="282" y="773.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ productType: String, subType: String</text>
+<text x="282" y="788.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ officialPrice / importPrice: long</text>
+<text x="282" y="803.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ cashDiscount: long, stockQuantity: int</text>
+<text x="282" y="818.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ usedCount: int, minUsedPrice: long</text>
+<text x="282" y="833.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ specsJson: Map&lt;String, String&gt;</text>
+<text x="282" y="848.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ galleryUrls: List&lt;String&gt;</text>
+<line x1="275" y1="859.0" x2="525" y2="859.0" stroke="#222222" stroke-width="1.1"/>
+<text x="282" y="873.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ effectivePrice(): long</text>
+<text x="282" y="888.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ effectiveImportPrice(): long</text>
+<text x="282" y="903.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ hasImportPrice(): boolean</text>
+<rect x="575" y="678" width="200" height="121.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="575" y="678" width="200" height="36" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<text x="675.0" y="691.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«entity»</text>
+<text x="675.0" y="707" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">ProductVariant</text>
+<text x="582" y="728.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ id: long, productId: long</text>
+<text x="582" y="743.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ label: String</text>
+<text x="582" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ colorHex: String</text>
+<text x="582" y="773.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ priceOverride: long</text>
+<text x="582" y="788.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ stockQuantity: int</text>
+<rect x="575" y="818" width="200" height="136.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="575" y="818" width="200" height="36" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<text x="675.0" y="831.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«entity»</text>
+<text x="675.0" y="847" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">UsedUnit</text>
+<text x="582" y="868.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ id: long, productId: long</text>
+<text x="582" y="883.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ branchId: long</text>
+<text x="582" y="898.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ conditionGrade: String</text>
+<text x="582" y="913.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ serialNumber: String</text>
+<text x="582" y="928.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ shutterCount: String</text>
+<text x="582" y="943.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ price: long, isAvailable: boolean</text>
+<rect x="822" y="832" width="185" height="121.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="822" y="832" width="185" height="36" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<text x="914.5" y="845.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«entity»</text>
+<text x="914.5" y="861" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">Branch</text>
+<text x="829" y="882.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ id: long, name: String</text>
+<text x="829" y="897.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ city: String</text>
+<text x="829" y="912.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ address: String</text>
+<text x="829" y="927.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ phone: String</text>
+<text x="829" y="942.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ openingHours: String</text>
+<rect x="822" y="678" width="185" height="146.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="822" y="678" width="185" height="36" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<text x="914.5" y="691.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«entity»</text>
+<text x="914.5" y="707" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">CartItem</text>
+<text x="829" y="728.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ id: long, userId: String</text>
+<text x="829" y="743.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ productId: long</text>
+<text x="829" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ variantId / usedUnitId: Long</text>
+<text x="829" y="773.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ itemType / pricingTier: String</text>
+<text x="829" y="788.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ quantity: int</text>
+<line x1="822" y1="799.0" x2="1007" y2="799.0" stroke="#222222" stroke-width="1.1"/>
+<text x="829" y="813.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ lineTotal(): long</text>
+<rect x="1032" y="678" width="194" height="176.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="1032" y="678" width="194" height="36" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<text x="1129.0" y="691.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«entity»</text>
+<text x="1129.0" y="707" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">Order</text>
+<text x="1039" y="728.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ id: long, orderCode: String</text>
+<text x="1039" y="743.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ userId: String</text>
+<text x="1039" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ customerName / Phone: String</text>
+<text x="1039" y="773.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ paymentMethod: String</text>
+<text x="1039" y="788.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ totalAmount: long</text>
+<text x="1039" y="803.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ depositAmount: long</text>
+<text x="1039" y="818.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ paymentStatus / status: String</text>
+<line x1="1032" y1="829.0" x2="1226" y2="829.0" stroke="#222222" stroke-width="1.1"/>
+<text x="1039" y="843.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ countsAsRevenue(): boolean</text>
+<rect x="1272" y="678" width="166" height="151.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="1272" y="678" width="166" height="36" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<text x="1355.0" y="691.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«entity»</text>
+<text x="1355.0" y="707" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">OrderItem</text>
+<text x="1279" y="728.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ id: long, orderId: long</text>
+<text x="1279" y="743.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ productId: Long</text>
+<text x="1279" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ productNameSnapshot</text>
+<text x="1279" y="773.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ itemType: String</text>
+<text x="1279" y="788.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ unitPrice: long</text>
+<text x="1279" y="803.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ quantity: int</text>
+<text x="1279" y="818.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ lineTotal: long</text>
+<rect x="1032" y="912" width="406" height="91.0" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="1032" y="912" width="406" height="36" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<text x="1235.0" y="925.5" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#475569" text-anchor="middle">«entity»</text>
+<text x="1235.0" y="941" font-family="Segoe UI, Arial, sans-serif" font-size="12.2" font-weight="bold" fill="#111111" text-anchor="middle">Customer (Bảng MySQL users)</text>
+<text x="1039" y="962.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ id: String (UUID)   + email: String   + fullName: String</text>
+<text x="1039" y="977.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ phone: String   + salutation: String   + defaultAddress: String</text>
+<text x="1039" y="992.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#1E293B">+ role: String (customer | staff | admin)   + createdAt: String</text>
+</svg>

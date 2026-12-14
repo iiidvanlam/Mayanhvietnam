@@ -1,0 +1,71 @@
+@startuml
+scale 3.0
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 16
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.45
+skinparam ActivityBackgroundColor #FFFCE8
+skinparam ActivityBorderColor #222222
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #222222
+skinparam ActivityStartColor #111111
+skinparam ActivityEndColor #111111
+skinparam SwimlaneBorderColor #444444
+skinparam SwimlaneTitleBackgroundColor #EEF2F7
+skinparam SwimlaneTitleFontStyle bold
+skinparam SwimlaneWidth same
+
+|Khách hàng / Khách vãng lai|
+start
+:Chọn sản phẩm mới (biến thể,\ngiá chính hãng / nhập khẩu)\nhoặc chọn máy cũ tại chi nhánh;
+:Thêm vào Giỏ hàng và mở\nmàn hình CartPanel;
+:Nhập họ tên, SĐT, địa chỉ giao\nvà chọn phương thức thanh toán;
+:Bấm "Đặt hàng ngay";
+
+|Ứng dụng Java Swing|
+:Kiểm tra dữ liệu đầu vào\n(giỏ không trống, SĐT hợp lệ);
+if (Dữ liệu hợp lệ?) then (Không)
+    :Hiển thị hộp thoại cảnh báo\nyêu cầu bổ sung thông tin;
+    stop
+else (Có)
+    :Tính tạm tính, giảm giá\nvà tiền cọc theo bậc (calculateDeposit);
+    :Gọi DatabaseClient.placeOrder()\ntrên luồng nền SwingWorker;
+endif
+
+|CSDL MySQL (mayanh_vietnam)|
+:Bắt đầu Transaction\n(setAutoCommit = false);
+:Khóa dòng kiểm tra tồn kho\n(SELECT ... FOR UPDATE)\ncho từng sản phẩm mới / máy cũ;
+if (Đủ tồn kho & máy cũ còn sẵn?) then (Không)
+    :Thực hiện ROLLBACK Transaction;
+    |Ứng dụng Java Swing|
+    :Báo lỗi hết hàng / máy cũ đã bán,\ngiữ nguyên giỏ hàng;
+    stop
+else (Có)
+    |CSDL MySQL (mayanh_vietnam)|
+    :Trừ products.stock_quantity /\nproduct_variants hoặc cập nhật\nused_units.is_available = 0\n(Trigger tự đồng bộ kho máy cũ);
+    :INSERT bảng orders\nvà order_items (Batch);
+    if (Khách đã đăng nhập?) then (Có)
+        :Xóa giỏ hàng trong bảng cart_items;
+    else (Không)
+    endif
+    :COMMIT Transaction;
+endif
+
+|Ứng dụng Java Swing|
+:Mở hộp thoại OrderSuccessDialog\nhiển thị mã đơn MAVN-...;
+if (PTTT là BANK_TRANSFER?) then (Có)
+    :Vẽ mã QR chuyển khoản nội bộ (Java2D);
+    |Khách hàng / Khách vãng lai|
+    :Kiểm tra thông tin cọc và bấm\n"Xác nhận đã chuyển khoản cọc";
+    |CSDL MySQL (mayanh_vietnam)|
+    :Thực thi Stored Procedure\nsp_confirm_order_deposit(...);
+    :Cập nhật orders (deposit_paid / confirmed)\nvà INSERT bảng payment_transactions;
+    |Ứng dụng Java Swing|
+    :Hiển thị trạng thái "Đã đặt cọc"\nvà mã giao dịch TX-...;
+else (Không — COD / Trả góp)
+    :Hiển thị đơn ở trạng thái\n"Chờ xác nhận" & số tiền cọc cần nộp;
+endif
+stop
+@enduml

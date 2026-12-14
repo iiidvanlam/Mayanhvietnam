@@ -1,0 +1,449 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1820" height="1140" viewBox="0 0 1820 1140">
+  <defs>
+    <marker id="arrow-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#222222" stroke-width="1.3"/>
+    </marker>
+    <marker id="arrow-solid" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 10 5 L 1 9 Z" fill="#222222"/>
+    </marker>
+    <marker id="gen-hollow" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="12" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 13 6 L 1 11 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    </marker>
+    <marker id="comp-diamond" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#222222" stroke="#222222" stroke-width="1.1"/>
+    </marker>
+    <marker id="agg-diamond" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+    </marker>
+    <!-- Crow's foot markers for ERD -->
+    <marker id="cf-one" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <line x1="8" y1="2" x2="8" y2="12" stroke="#334155" stroke-width="1.5"/>
+      <line x1="11" y1="2" x2="11" y2="12" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="cf-zero-one" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="14" markerHeight="11" orient="auto-start-reverse">
+      <circle cx="5" cy="7" r="3.2" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+      <line x1="12" y1="2" x2="12" y2="12" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="cf-many" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="14" markerHeight="11" orient="auto-start-reverse">
+      <circle cx="4.5" cy="7" r="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+      <line x1="9" y1="7" x2="16" y2="2" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="7" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="12" stroke="#334155" stroke-width="1.4"/>
+    </marker>
+    <marker id="cf-one-many" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="14" markerHeight="11" orient="auto-start-reverse">
+      <line x1="6" y1="2" x2="6" y2="12" stroke="#334155" stroke-width="1.5"/>
+      <line x1="9" y1="7" x2="16" y2="2" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="7" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="12" stroke="#334155" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="1820" height="1140" fill="#FFFFFF"/>
+  
+    <rect x="16" y="16" width="1788" height="1108" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    <polygon points="16,16 850.6,16 850.6,32 840.6,42 16,42" fill="#F3F5F8" stroke="#222222" stroke-width="1.2"/>
+    <text x="26" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">erd Lược đồ Thực thể Kết hợp &amp; Quan hệ CSDL MySQL — mayanh_vietnam (13 Bảng InnoDB, 4 Triggers, 3 Procedures)</text>
+    
+<polyline points="54,110 28,110 28,128 54,128" fill="none" stroke="#475569" stroke-width="1.45" marker-start="url(#cf-zero-one)" marker-end="url(#cf-many)"/>
+<text x="35" y="100" font-family="Segoe UI, Arial, sans-serif" font-size="9.4" fill="#475569" text-anchor="middle">cha-con</text>
+<polyline points="386,238.0 386,266 554,266 554,318" fill="none" stroke="#1E40AF" stroke-width="1.45" marker-start="url(#cf-one)" marker-end="url(#cf-many)"/>
+<rect x="407.8" y="249" width="80.4" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="448" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">category_id</text>
+<polyline points="670.0,221.5 670.0,318" fill="none" stroke="#1E40AF" stroke-width="1.45" marker-start="url(#cf-one)" marker-end="url(#cf-many)"/>
+<rect x="677.4" y="256" width="61.2" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="708.0" y="267" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">brand_id</text>
+<polyline points="484,376 426,376" fill="none" stroke="#0F766E" stroke-width="1.45" marker-start="url(#cf-one)" marker-end="url(#cf-many)"/>
+<rect x="427.6" y="355" width="54.800000000000004" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="455.0" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">CASCADE</text>
+<polyline points="856,378 914,378" fill="none" stroke="#B45309" stroke-width="1.45" marker-start="url(#cf-one)" marker-end="url(#cf-many)"/>
+<rect x="848.0" y="357" width="74.0" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="885.0" y="368" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">product_id</text>
+<polyline points="1100.0,238.0 1100.0,318" fill="none" stroke="#B45309" stroke-width="1.45" marker-start="url(#cf-one)" marker-end="url(#cf-many)"/>
+<rect x="1106.2" y="266" width="67.6" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="1140.0" y="277" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">branch_id</text>
+<polyline points="1530.0,238.0 1530.0,318" fill="none" stroke="#6D28D9" stroke-width="1.45" marker-start="url(#cf-one)" marker-end="url(#cf-many)"/>
+<rect x="1540.6" y="266" width="54.800000000000004" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="1568.0" y="277" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">CASCADE</text>
+<polyline points="821,318 821,300 1404,300 1404,318" fill="none" stroke="#6D28D9" stroke-width="1.45" marker-start="url(#cf-one)" marker-end="url(#cf-many)"/>
+<rect x="1136.0" y="283" width="138.0" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="1205" y="294" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">product_id (CASCADE)</text>
+<polyline points="1370,238.0 1370,272 1316,272 1316,624 1241,624 1241,674" fill="none" stroke="#1D4ED8" stroke-width="1.45" marker-start="url(#cf-zero-one)" marker-end="url(#cf-many)"/>
+<rect x="1173.4" y="606" width="125.2" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="1236" y="617" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">user_id (SET NULL)</text>
+<polyline points="1424,238.0 1424,286 1302,286 1302,602 826,602 826,674" fill="none" stroke="#0369A1" stroke-width="1.45" marker-start="url(#cf-one)" marker-end="url(#cf-many)"/>
+<rect x="1125.6" y="584" width="118.80000000000001" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="1185" y="595" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">user_id (CASCADE)</text>
+<polyline points="634,576.5 634,674" fill="none" stroke="#0369A1" stroke-width="1.45" marker-start="url(#cf-one)" marker-end="url(#cf-many)"/>
+<rect x="637.0" y="612" width="74.0" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="674" y="623" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">product_id</text>
+<polyline points="386,494.0 386,618 534,618 534,674" fill="none" stroke="#0F766E" stroke-width="1.45" marker-start="url(#cf-zero-one)" marker-end="url(#cf-many)"/>
+<rect x="411.0" y="600" width="74.0" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="448" y="611" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">variant_id</text>
+<polyline points="974,543.5 974,636 771,636 771,674" fill="none" stroke="#B45309" stroke-width="1.45" marker-start="url(#cf-zero-one)" marker-end="url(#cf-many)"/>
+<polyline points="1014,916.0 1014,942 240.0,942 240.0,883.0" fill="none" stroke="#DC2626" stroke-width="1.45" marker-start="url(#cf-one)" marker-end="url(#cf-one-many)"/>
+<rect x="525.4" y="924" width="189.20000000000002" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="620" y="935" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">order_id (ON DELETE CASCADE)</text>
+<polyline points="532,576.5 532,648 361,648 361,674" fill="none" stroke="#475569" stroke-width="1.45" marker-start="url(#cf-zero-one)" marker-end="url(#cf-many)"/>
+<rect x="411.0" y="630" width="74.0" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="448" y="641" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">product_id</text>
+<polyline points="159,494.0 159,674" fill="none" stroke="#0F766E" stroke-width="1.45" marker-start="url(#cf-zero-one)" marker-end="url(#cf-many)"/>
+<rect x="159.0" y="585" width="74.0" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="196" y="596" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">variant_id</text>
+<polyline points="1044,543.5 1044,662 406,662 406,674" fill="none" stroke="#B45309" stroke-width="1.45" marker-start="url(#cf-zero-one)" marker-end="url(#cf-many)"/>
+<rect x="666.6" y="644" width="86.80000000000001" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="710" y="655" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">used_unit_id</text>
+<polyline points="1286,740 1344,740" fill="none" stroke="#DC2626" stroke-width="1.45" marker-start="url(#cf-one)" marker-end="url(#cf-many)"/>
+<rect x="1284.4" y="719" width="61.2" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="1315.0" y="730" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#1E293B" text-anchor="middle">order_id</text>
+<polyline points="1716,132 1776,132 1776,822 1716,822" fill="none" stroke="#6D28D9" stroke-width="1.45" marker-start="url(#cf-zero-one)" marker-end="url(#cf-many)"/>
+<text x="1768" y="750" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#6D28D9" transform="rotate(-90 1768 750)" text-anchor="middle">confirmed_by (SET NULL)</text>
+<polyline points="1716,174 1746,174 1746,492 1716,492" fill="none" stroke="#0F766E" stroke-width="1.45" marker-start="url(#cf-one)" marker-end="url(#cf-many)"/>
+<text x="1738" y="278" font-family="Segoe UI, Arial, sans-serif" font-size="9.8" fill="#0F766E" transform="rotate(-90 1738 278)" text-anchor="middle">user_id (OTP CASCADE)</text>
+<rect x="54" y="62" width="372" height="176.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<rect x="54" y="62" width="372" height="36" fill="#D9E5F3" stroke="#334155" stroke-width="1.4"/>
+<text x="64" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A">categories</text>
+<text x="64" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Danh mục cha-con (24 bản ghi)</text>
+<rect x="55" y="100.0" width="370" height="16.5" fill="#FFFBEB"/>
+<text x="62" y="113.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#B45309">PK</text>
+<text x="92" y="113.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="bold" fill="#111111">id</text>
+<text x="418" y="113.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT AI</text>
+<text x="62" y="130.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="92" y="130.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">parent_id</text>
+<text x="418" y="130.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT NULL</text>
+<text x="92" y="146.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">name</text>
+<text x="418" y="146.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(150)</text>
+<text x="62" y="163.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#475569">UQ</text>
+<text x="92" y="163.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">slug</text>
+<text x="418" y="163.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(191)</text>
+<text x="92" y="179.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">description</text>
+<text x="418" y="179.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">TEXT</text>
+<text x="92" y="196.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">sort_order</text>
+<text x="418" y="196.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">INT</text>
+<text x="92" y="212.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">is_active</text>
+<text x="418" y="212.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">TINYINT(1)</text>
+<text x="92" y="229.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">created_at</text>
+<text x="418" y="229.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">DATETIME</text>
+<rect x="484" y="62" width="372" height="159.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<rect x="484" y="62" width="372" height="36" fill="#D9E5F3" stroke="#334155" stroke-width="1.4"/>
+<text x="494" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A">brands</text>
+<text x="494" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Thương hiệu / Hãng SX (41 bản ghi)</text>
+<rect x="485" y="100.0" width="370" height="16.5" fill="#FFFBEB"/>
+<text x="492" y="113.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#B45309">PK</text>
+<text x="522" y="113.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="bold" fill="#111111">id</text>
+<text x="848" y="113.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT AI</text>
+<text x="522" y="130.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">name</text>
+<text x="848" y="130.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(120)</text>
+<text x="492" y="146.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#475569">UQ</text>
+<text x="522" y="146.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">slug</text>
+<text x="848" y="146.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(191)</text>
+<text x="522" y="163.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">country</text>
+<text x="848" y="163.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(80)</text>
+<text x="522" y="179.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">sort_order</text>
+<text x="848" y="179.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">INT</text>
+<text x="522" y="196.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">is_active</text>
+<text x="848" y="196.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">TINYINT(1)</text>
+<text x="522" y="212.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">created_at</text>
+<text x="848" y="212.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">DATETIME</text>
+<rect x="914" y="62" width="372" height="176.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<rect x="914" y="62" width="372" height="36" fill="#D9E5F3" stroke="#334155" stroke-width="1.4"/>
+<text x="924" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A">branches</text>
+<text x="924" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Chi nhánh cửa hàng (5 bản ghi)</text>
+<rect x="915" y="100.0" width="370" height="16.5" fill="#FFFBEB"/>
+<text x="922" y="113.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#B45309">PK</text>
+<text x="952" y="113.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="bold" fill="#111111">id</text>
+<text x="1278" y="113.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT AI</text>
+<text x="952" y="130.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">name</text>
+<text x="1278" y="130.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(160)</text>
+<text x="952" y="146.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">city</text>
+<text x="1278" y="146.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(80)</text>
+<text x="952" y="163.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">address</text>
+<text x="1278" y="163.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(255)</text>
+<text x="952" y="179.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">phone / zalo_phone</text>
+<text x="1278" y="179.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(40)</text>
+<text x="952" y="196.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">opening_hours</text>
+<text x="1278" y="196.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(120)</text>
+<text x="952" y="212.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">maps_url</text>
+<text x="1278" y="212.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(500)</text>
+<text x="952" y="229.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">sort_order / is_active</text>
+<text x="1278" y="229.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">INT / TINYINT(1)</text>
+<rect x="1344" y="62" width="372" height="176.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<rect x="1344" y="62" width="372" height="36" fill="#D9E5F3" stroke="#334155" stroke-width="1.4"/>
+<text x="1354" y="78" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A">users</text>
+<text x="1354" y="92" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Tài khoản KH / NV / Admin (5 bản ghi)</text>
+<rect x="1345" y="100.0" width="370" height="16.5" fill="#FFFBEB"/>
+<text x="1352" y="113.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#B45309">PK</text>
+<text x="1382" y="113.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="bold" fill="#111111">id</text>
+<text x="1708" y="113.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">CHAR(36) UUID</text>
+<text x="1352" y="130.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#475569">UQ</text>
+<text x="1382" y="130.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">email</text>
+<text x="1708" y="130.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(191)</text>
+<text x="1382" y="146.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">password_hash</text>
+<text x="1708" y="146.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(255)</text>
+<text x="1382" y="163.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">full_name</text>
+<text x="1708" y="163.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(150)</text>
+<text x="1382" y="179.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">phone / salutation</text>
+<text x="1708" y="179.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(30/20)</text>
+<text x="1382" y="196.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">default_address</text>
+<text x="1708" y="196.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">TEXT NULL</text>
+<text x="1382" y="212.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">role</text>
+<text x="1708" y="212.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">ENUM(cust,staff,admin)</text>
+<text x="1382" y="229.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">created_at / updated_at</text>
+<text x="1708" y="229.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">DATETIME</text>
+<rect x="54" y="318" width="372" height="176.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<rect x="54" y="318" width="372" height="36" fill="#D9E5F3" stroke="#334155" stroke-width="1.4"/>
+<text x="64" y="334" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A">product_variants</text>
+<text x="64" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Biến thể màu / kit (8 bản ghi)</text>
+<rect x="55" y="356.0" width="370" height="16.5" fill="#FFFBEB"/>
+<text x="62" y="369.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#B45309">PK</text>
+<text x="92" y="369.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="bold" fill="#111111">id</text>
+<text x="418" y="369.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT AI</text>
+<text x="62" y="386.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="92" y="386.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">product_id</text>
+<text x="418" y="386.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT NOT NULL</text>
+<text x="92" y="402.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">label</text>
+<text x="418" y="402.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(120)</text>
+<text x="92" y="419.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">color_hex</text>
+<text x="418" y="419.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(20)</text>
+<text x="92" y="435.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">price_override</text>
+<text x="418" y="435.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT</text>
+<text x="92" y="452.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">stock_quantity</text>
+<text x="418" y="452.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">INT</text>
+<text x="92" y="468.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">thumbnail_url</text>
+<text x="418" y="468.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(500)</text>
+<text x="92" y="485.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">sort_order</text>
+<text x="418" y="485.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">INT</text>
+<rect x="484" y="318" width="372" height="258.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<rect x="484" y="318" width="372" height="36" fill="#D9E5F3" stroke="#334155" stroke-width="1.4"/>
+<text x="494" y="334" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A">products</text>
+<text x="494" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Sản phẩm (101 SP · 77 đang bán)</text>
+<rect x="485" y="356.0" width="370" height="16.5" fill="#FFFBEB"/>
+<text x="492" y="369.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#B45309">PK</text>
+<text x="522" y="369.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="bold" fill="#111111">id</text>
+<text x="848" y="369.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT AI</text>
+<text x="492" y="386.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#475569">UQ</text>
+<text x="522" y="386.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">sku / slug</text>
+<text x="848" y="386.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(100/191)</text>
+<text x="522" y="402.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">name</text>
+<text x="848" y="402.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(255)</text>
+<text x="492" y="419.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="522" y="419.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">category_id</text>
+<text x="848" y="419.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT NOT NULL</text>
+<text x="492" y="435.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="522" y="435.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">brand_id</text>
+<text x="848" y="435.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT NOT NULL</text>
+<text x="522" y="452.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">product_type / sub_type</text>
+<text x="848" y="452.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(40/60)</text>
+<text x="522" y="468.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">official_price / import_price</text>
+<text x="848" y="468.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT</text>
+<text x="522" y="485.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">original_price / cash_discount</text>
+<text x="848" y="485.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT</text>
+<text x="522" y="501.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">stock_quantity / warranty_m</text>
+<text x="848" y="501.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">INT</text>
+<text x="522" y="518.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">is_featured / is_flash_sale</text>
+<text x="848" y="518.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">TINYINT(1)</text>
+<text x="522" y="534.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">specs_json / gallery_urls</text>
+<text x="848" y="534.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">MEDIUMTEXT</text>
+<text x="522" y="551.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">used_count / min_used_price</text>
+<text x="848" y="551.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">INT / BIGINT [Trg]</text>
+<text x="522" y="567.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">thumbnail_url / is_active</text>
+<text x="848" y="567.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR / TINYINT</text>
+<rect x="914" y="318" width="372" height="225.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<rect x="914" y="318" width="372" height="36" fill="#D9E5F3" stroke="#334155" stroke-width="1.4"/>
+<text x="924" y="334" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A">used_units</text>
+<text x="924" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Kho máy cũ (83 máy · 73 sẵn hàng)</text>
+<rect x="915" y="356.0" width="370" height="16.5" fill="#FFFBEB"/>
+<text x="922" y="369.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#B45309">PK</text>
+<text x="952" y="369.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="bold" fill="#111111">id</text>
+<text x="1278" y="369.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT AI</text>
+<text x="922" y="386.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="952" y="386.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">product_id</text>
+<text x="1278" y="386.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT NOT NULL</text>
+<text x="922" y="402.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="952" y="402.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">branch_id</text>
+<text x="1278" y="402.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT NOT NULL</text>
+<text x="952" y="419.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">condition_grade</text>
+<text x="1278" y="419.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(80)</text>
+<text x="952" y="435.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">serial_number</text>
+<text x="1278" y="435.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(100)</text>
+<text x="952" y="452.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">shutter_count</text>
+<text x="1278" y="452.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(60)</text>
+<text x="952" y="468.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">price</text>
+<text x="1278" y="468.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT</text>
+<text x="952" y="485.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">warranty_months / test_days</text>
+<text x="1278" y="485.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">INT</text>
+<text x="952" y="501.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">included_accessories / notes</text>
+<text x="1278" y="501.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">TEXT</text>
+<text x="952" y="518.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">is_available</text>
+<text x="1278" y="518.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">TINYINT(1)</text>
+<text x="952" y="534.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">created_at</text>
+<text x="1278" y="534.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">DATETIME</text>
+<rect x="1344" y="318" width="372" height="93.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<rect x="1344" y="318" width="372" height="36" fill="#D9E5F3" stroke="#334155" stroke-width="1.4"/>
+<text x="1354" y="334" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A">wishlists</text>
+<text x="1354" y="348" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Sản phẩm yêu thích (Khóa phức hợp)</text>
+<rect x="1345" y="356.0" width="370" height="16.5" fill="#FFFBEB"/>
+<text x="1352" y="369.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#475569">PFK</text>
+<text x="1382" y="369.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">user_id</text>
+<text x="1708" y="369.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">CHAR(36) NOT NULL</text>
+<rect x="1345" y="372.5" width="370" height="16.5" fill="#FFFBEB"/>
+<text x="1352" y="386.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#475569">PFK</text>
+<text x="1382" y="386.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">product_id</text>
+<text x="1708" y="386.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT NOT NULL</text>
+<text x="1382" y="402.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">created_at</text>
+<text x="1708" y="402.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">DATETIME</text>
+<rect x="1344" y="446" width="372" height="143.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<rect x="1344" y="446" width="372" height="36" fill="#D9E5F3" stroke="#334155" stroke-width="1.4"/>
+<text x="1354" y="462" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A">password_resets</text>
+<text x="1354" y="476" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Mã OTP khôi phục mật khẩu (5 phút)</text>
+<rect x="1345" y="484.0" width="370" height="16.5" fill="#FFFBEB"/>
+<text x="1352" y="497.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#B45309">PK</text>
+<text x="1382" y="497.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="bold" fill="#111111">id</text>
+<text x="1708" y="497.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT AI</text>
+<text x="1352" y="514.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="1382" y="514.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">user_id</text>
+<text x="1708" y="514.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">CHAR(36) NOT NULL</text>
+<text x="1382" y="530.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">otp_hash</text>
+<text x="1708" y="530.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(255)</text>
+<text x="1382" y="547.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">attempts</text>
+<text x="1708" y="547.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">INT (tối đa 5)</text>
+<text x="1382" y="563.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">expires_at / used_at</text>
+<text x="1708" y="563.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">DATETIME</text>
+<text x="1382" y="580.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">created_at</text>
+<text x="1708" y="580.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">DATETIME</text>
+<rect x="54" y="674" width="372" height="209.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<rect x="54" y="674" width="372" height="36" fill="#D9E5F3" stroke="#334155" stroke-width="1.4"/>
+<text x="64" y="690" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A">order_items</text>
+<text x="64" y="704" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Chi tiết đơn hàng (13 bản ghi)</text>
+<rect x="55" y="712.0" width="370" height="16.5" fill="#FFFBEB"/>
+<text x="62" y="725.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#B45309">PK</text>
+<text x="92" y="725.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="bold" fill="#111111">id</text>
+<text x="418" y="725.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT AI</text>
+<text x="62" y="742.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="92" y="742.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">order_id</text>
+<text x="418" y="742.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT NOT NULL</text>
+<text x="62" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="92" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">product_id</text>
+<text x="418" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT NULL</text>
+<text x="62" y="775.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="92" y="775.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">variant_id</text>
+<text x="418" y="775.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT NULL</text>
+<text x="62" y="791.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="92" y="791.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">used_unit_id</text>
+<text x="418" y="791.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT NULL</text>
+<text x="92" y="808.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">product_name_snapshot</text>
+<text x="418" y="808.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(255)</text>
+<text x="92" y="824.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">item_type</text>
+<text x="418" y="824.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">ENUM(&#x27;new&#x27;,&#x27;used&#x27;)</text>
+<text x="92" y="841.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">condition_label</text>
+<text x="418" y="841.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(255)</text>
+<text x="92" y="857.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">unit_price / discount_amt</text>
+<text x="418" y="857.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT</text>
+<text x="92" y="874.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">quantity / line_total</text>
+<text x="418" y="874.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">INT / BIGINT</text>
+<rect x="484" y="674" width="372" height="192.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<rect x="484" y="674" width="372" height="36" fill="#D9E5F3" stroke="#334155" stroke-width="1.4"/>
+<text x="494" y="690" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A">cart_items</text>
+<text x="494" y="704" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Giỏ hàng người dùng đăng nhập</text>
+<rect x="485" y="712.0" width="370" height="16.5" fill="#FFFBEB"/>
+<text x="492" y="725.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#B45309">PK</text>
+<text x="522" y="725.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="bold" fill="#111111">id</text>
+<text x="848" y="725.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT AI</text>
+<text x="492" y="742.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="522" y="742.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">user_id</text>
+<text x="848" y="742.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">CHAR(36) NOT NULL</text>
+<text x="492" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="522" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">product_id</text>
+<text x="848" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT NOT NULL</text>
+<text x="492" y="775.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="522" y="775.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">variant_id</text>
+<text x="848" y="775.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT NULL</text>
+<text x="492" y="791.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="522" y="791.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">used_unit_id</text>
+<text x="848" y="791.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT NULL</text>
+<text x="522" y="808.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">item_type</text>
+<text x="848" y="808.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">ENUM(&#x27;new&#x27;,&#x27;used&#x27;)</text>
+<text x="522" y="824.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">pricing_tier</text>
+<text x="848" y="824.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">ENUM(&#x27;official&#x27;,&#x27;import&#x27;)</text>
+<text x="522" y="841.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">quantity</text>
+<text x="848" y="841.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">INT</text>
+<text x="522" y="857.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">created_at</text>
+<text x="848" y="857.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">DATETIME</text>
+<rect x="914" y="674" width="372" height="242.0" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<rect x="914" y="674" width="372" height="36" fill="#D9E5F3" stroke="#334155" stroke-width="1.4"/>
+<text x="924" y="690" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A">orders</text>
+<text x="924" y="704" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Đơn đặt hàng &amp; POS (11 đơn mẫu)</text>
+<rect x="915" y="712.0" width="370" height="16.5" fill="#FFFBEB"/>
+<text x="922" y="725.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#B45309">PK</text>
+<text x="952" y="725.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="bold" fill="#111111">id</text>
+<text x="1278" y="725.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT AI</text>
+<text x="922" y="742.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#475569">UQ</text>
+<text x="952" y="742.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">order_code</text>
+<text x="1278" y="742.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(60)</text>
+<text x="922" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="952" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">user_id</text>
+<text x="1278" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">CHAR(36) NULL</text>
+<text x="952" y="775.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">customer_name / phone / email</text>
+<text x="1278" y="775.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR</text>
+<text x="952" y="791.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">shipping_address / note</text>
+<text x="1278" y="791.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">TEXT</text>
+<text x="952" y="808.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">payment_method</text>
+<text x="1278" y="808.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(40)</text>
+<text x="952" y="824.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">subtotal / discount_total</text>
+<text x="1278" y="824.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT</text>
+<text x="952" y="841.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">total / deposit / remaining</text>
+<text x="1278" y="841.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT</text>
+<text x="952" y="857.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">payment_status</text>
+<text x="1278" y="857.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(40)</text>
+<text x="952" y="874.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">status [Trigger cọc]</text>
+<text x="1278" y="874.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">ENUM(5 trạng thái)</text>
+<text x="952" y="890.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">payment_access_token</text>
+<text x="1278" y="890.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(120)</text>
+<text x="952" y="907.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">created_at / paid_at</text>
+<text x="1278" y="907.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">DATETIME</text>
+<rect x="1344" y="674" width="372" height="192.5" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<rect x="1344" y="674" width="372" height="36" fill="#D9E5F3" stroke="#334155" stroke-width="1.4"/>
+<text x="1354" y="690" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="bold" fill="#0F172A">payment_transactions</text>
+<text x="1354" y="704" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" fill="#334155">Lịch sử giao dịch cọc / POS (4 GD)</text>
+<rect x="1345" y="712.0" width="370" height="16.5" fill="#FFFBEB"/>
+<text x="1352" y="725.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#B45309">PK</text>
+<text x="1382" y="725.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="bold" fill="#111111">id</text>
+<text x="1708" y="725.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT AI</text>
+<text x="1352" y="742.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="1382" y="742.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">order_id</text>
+<text x="1708" y="742.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT NOT NULL</text>
+<text x="1352" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#475569">UQ</text>
+<text x="1382" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">transaction_code</text>
+<text x="1708" y="758.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(80)</text>
+<text x="1382" y="775.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">method</text>
+<text x="1708" y="775.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(40)</text>
+<text x="1382" y="791.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">amount</text>
+<text x="1708" y="791.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">BIGINT</text>
+<text x="1382" y="808.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">status</text>
+<text x="1708" y="808.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(30)</text>
+<text x="1352" y="824.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#1D4ED8">FK</text>
+<text x="1382" y="824.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">confirmed_by (→ users.id)</text>
+<text x="1708" y="824.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">CHAR(36) NULL</text>
+<text x="1382" y="841.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">note</text>
+<text x="1708" y="841.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">VARCHAR(255)</text>
+<text x="1382" y="857.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.6" font-weight="normal" fill="#111111">created_at</text>
+<text x="1708" y="857.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.6" fill="#334155" text-anchor="end">DATETIME</text>
+<rect x="54" y="970" width="1662" height="136" fill="#F8FAFC" stroke="#334155" stroke-width="1.3"/>
+<line x1="480" y1="970" x2="480" y2="1106" stroke="#CBD5E1" stroke-width="1.1"/>
+<line x1="1120" y1="970" x2="1120" y2="1106" stroke="#CBD5E1" stroke-width="1.1"/>
+<text x="70" y="995" font-family="Segoe UI, Arial, sans-serif" font-size="12.8" font-weight="bold" fill="#0F172A">Chú giải ký hiệu (Crow's Foot / InnoDB)</text>
+<text x="70" y="1018" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">• PK: Khóa chính (Primary Key) · PFK: Khóa chính phức hợp</text>
+<text x="70" y="1039" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">• FK: Khóa ngoại (Foreign Key) · UQ: Chỉ mục duy nhất (UNIQUE)</text>
+<text x="70" y="1060" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">• || — 1 và chỉ 1  |  o| — 0 hoặc 1  |  o&lt; — 0 hoặc nhiều  |  |&lt; — 1+</text>
+<text x="70" y="1081" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Toàn bộ 13 bảng dùng Engine InnoDB, Charset utf8mb4_unicode_ci.</text>
+<text x="498" y="995" font-family="Segoe UI, Arial, sans-serif" font-size="12.8" font-weight="bold" fill="#0F172A">4 Triggers nghiệp vụ tự động trên MySQL</text>
+<text x="498" y="1018" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">1. trg_used_units_after_insert (AFTER INSERT ON used_units): Gọi sp_sync_product_used_stats</text>
+<text x="498" y="1039" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">2. trg_used_units_after_update (AFTER UPDATE ON used_units): Đồng bộ used_count &amp; min_used_price</text>
+<text x="498" y="1060" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">3. trg_used_units_after_delete (AFTER DELETE ON used_units): Cập nhật lại thống kê sau khi xóa</text>
+<text x="498" y="1081" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">4. trg_orders_enforce_deposit_before_shipping (BEFORE UPDATE ON orders): Chặn giao khi chưa cọc</text>
+<text x="1138" y="995" font-family="Segoe UI, Arial, sans-serif" font-size="12.8" font-weight="bold" fill="#0F172A">3 Stored Procedures trên MySQL</text>
+<text x="1138" y="1018" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">1. sp_sync_product_used_stats(p_product_id): Đồng bộ SL &amp; giá máy cũ</text>
+<text x="1138" y="1039" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">2. sp_get_admin_dashboard_stats(): Trả 5 chỉ số KPI màn hình Dashboard</text>
+<text x="1138" y="1060" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">3. sp_confirm_order_deposit(code, method, by, note): Xác nhận cọc &amp; ghi GD</text>
+<text x="1138" y="1081" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">• Kết hợp ACID Transaction (FOR UPDATE) trong DatabaseClient bảo toàn kho.</text>
+</svg>

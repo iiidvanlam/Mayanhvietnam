@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1060" viewBox="0 0 1240 1060">
+  <defs>
+    <marker id="arrow-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#222222" stroke-width="1.3"/>
+    </marker>
+    <marker id="arrow-solid" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 10 5 L 1 9 Z" fill="#222222"/>
+    </marker>
+    <marker id="gen-hollow" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="12" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 13 6 L 1 11 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    </marker>
+    <marker id="comp-diamond" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#222222" stroke="#222222" stroke-width="1.1"/>
+    </marker>
+    <marker id="agg-diamond" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+    </marker>
+    <!-- Crow's foot markers for ERD -->
+    <marker id="cf-one" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <line x1="8" y1="2" x2="8" y2="12" stroke="#334155" stroke-width="1.5"/>
+      <line x1="11" y1="2" x2="11" y2="12" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="cf-zero-one" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="14" markerHeight="11" orient="auto-start-reverse">
+      <circle cx="5" cy="7" r="3.2" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+      <line x1="12" y1="2" x2="12" y2="12" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="cf-many" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="14" markerHeight="11" orient="auto-start-reverse">
+      <circle cx="4.5" cy="7" r="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+      <line x1="9" y1="7" x2="16" y2="2" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="7" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="12" stroke="#334155" stroke-width="1.4"/>
+    </marker>
+    <marker id="cf-one-many" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="14" markerHeight="11" orient="auto-start-reverse">
+      <line x1="6" y1="2" x2="6" y2="12" stroke="#334155" stroke-width="1.5"/>
+      <line x1="9" y1="7" x2="16" y2="2" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="7" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="12" stroke="#334155" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="1240" height="1060" fill="#FFFFFF"/>
+  
+    <rect x="16" y="16" width="1208" height="1028" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    <polygon points="16,16 643.4,16 643.4,32 633.4,42 16,42" fill="#F3F5F8" stroke="#222222" stroke-width="1.2"/>
+    <text x="26" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">act Sơ đồ Hoạt động — Xác nhận cọc, Kiểm tra Trigger giao hàng &amp; Hủy đơn hoàn kho</text>
+    
+<rect x="34" y="58" width="330" height="968" fill="#FFFFFF" stroke="#334155" stroke-width="1.25"/>
+<rect x="34" y="58" width="330" height="32" fill="#EEF2F7" stroke="#334155" stroke-width="1.25"/>
+<text x="199.0" y="78.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">Nhân viên / Quản trị viên</text>
+<rect x="364" y="58" width="380" height="968" fill="#FFFFFF" stroke="#334155" stroke-width="1.25"/>
+<rect x="364" y="58" width="380" height="32" fill="#EEF2F7" stroke="#334155" stroke-width="1.25"/>
+<text x="554.0" y="78.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">Ứng dụng Java Swing</text>
+<rect x="744" y="58" width="462" height="968" fill="#FFFFFF" stroke="#334155" stroke-width="1.25"/>
+<rect x="744" y="58" width="462" height="32" fill="#EEF2F7" stroke="#334155" stroke-width="1.25"/>
+<text x="975.0" y="78.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#0F172A" text-anchor="middle">CSDL MySQL &amp; Triggers</text>
+<circle cx="199" cy="112" r="9.5" fill="#111111"/>
+<polyline points="199,122 199,142" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="64" y="142" width="270" height="48" rx="10" ry="10" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="199.0" y="162.2" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Mở màn hình Quản lý đơn hàng</text>
+<text x="199.0" y="177.8" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">(OrderPanel) &amp; chọn một đơn cần xử lý</text>
+<polyline points="199,190 199,210" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<polygon points="199,210 295,234 199,258 103,234" fill="#FFFFFF" stroke="#222222" stroke-width="1.25"/>
+<text x="199" y="238.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#111111" text-anchor="middle">Khách nộp cọc thủ công?</text>
+<polyline points="199,258 199,282" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="214" y="260" width="34.0" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="218" y="271" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#334155" text-anchor="start">[Có]</text>
+<rect x="76" y="282" width="246" height="40" rx="10" ry="10" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="199.0" y="306.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Bấm &quot;Xác nhận đã nhận cọc&quot;</text>
+<polyline points="322,302 410,302" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="410" y="278" width="288" height="48" rx="10" ry="10" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="554.0" y="298.2" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Gọi confirmManualDeposit(orderCode)</text>
+<text x="554.0" y="313.8" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">trên luồng nền SwingWorker</text>
+<polyline points="698,302 790,302" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="790" y="270" width="376" height="62" rx="10" ry="10" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="978.0" y="289.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Thực thi Stored Procedure sp_confirm_order_deposit(...)</text>
+<text x="978.0" y="305.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Cập nhật orders (payment_status=&#x27;deposit_paid&#x27;,</text>
+<text x="978.0" y="320.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">status=&#x27;confirmed&#x27;) &amp; ghi payment_transactions</text>
+<polyline points="978,332 978,372 698,372" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="410" y="350" width="288" height="44" rx="10" ry="10" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="554.0" y="376.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Làm mới bảng đơn hàng (Đã đặt cọc)</text>
+<polyline points="410,372 212,372" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<polyline points="103,234 50,234 50,372 186,372" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="52.0" y="214" width="52.0" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="78" y="225" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#334155" text-anchor="middle">[Không]</text>
+<polygon points="199,359 212,372 199,385 186,372" fill="#FFFFFF" stroke="#222222" stroke-width="1.25"/>
+<polyline points="199,385 199,412" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="64" y="412" width="270" height="48" rx="10" ry="10" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="199.0" y="432.2" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Chọn chuyển trạng thái đơn hàng</text>
+<text x="199.0" y="447.8" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">(Giao hàng / Hoàn tất / Hủy đơn)</text>
+<polyline points="334,436 410,436" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="410" y="412" width="288" height="48" rx="10" ry="10" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="554.0" y="432.2" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Gọi updateOrderStatus(orderId, newStatus)</text>
+<text x="554.0" y="447.8" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">trong Transaction JDBC</text>
+<polyline points="698,436 790,436" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="790" y="408" width="376" height="56" rx="10" ry="10" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="978.0" y="432.2" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Bắt đầu Transaction (setAutoCommit = false)</text>
+<text x="978.0" y="447.8" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Khóa dòng: SELECT status FROM orders FOR UPDATE</text>
+<polyline points="978,464 978,490" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<polygon points="978,490 1092,516 978,542 864,516" fill="#FFFFFF" stroke="#222222" stroke-width="1.25"/>
+<text x="978" y="520.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#111111" text-anchor="middle">Trạng thái mới = &#x27;cancelled&#x27;?</text>
+<polyline points="864,516 852,516 852,566" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="763.0" y="495" width="94.0" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="810" y="506" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#334155" text-anchor="middle">[Có — Hủy đơn]</text>
+<rect x="756" y="566" width="200" height="92" rx="10" ry="10" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="856.0" y="592.8" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">UPDATE orders SET status=&#x27;cancelled&#x27;</text>
+<text x="856.0" y="608.2" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Gọi restoreInventoryForOrder():</text>
+<text x="856.0" y="623.8" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Hoàn tồn kho &amp; mở lại máy cũ</text>
+<text x="856.0" y="639.2" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">(Trigger tự đồng bộ used_count)</text>
+<polyline points="856,658 856,682" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="782" y="682" width="148" height="38" rx="10" ry="10" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="856.0" y="705.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">COMMIT Transaction</text>
+<polyline points="782,701 702,701" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="406" y="678" width="296" height="46" rx="10" ry="10" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="554.0" y="697.2" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Thông báo hủy đơn &amp; hoàn tồn kho</text>
+<text x="554.0" y="712.8" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">thành công, cập nhật lại bảng đơn</text>
+<polyline points="1092,516 1096,516 1096,566" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="1042.0" y="495" width="160.0" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="1122" y="506" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#334155" text-anchor="middle">[Không — Giao / Hoàn tất]</text>
+<rect x="982" y="566" width="212" height="66" rx="10" ry="10" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="1088.0" y="587.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">UPDATE orders SET status=newStatus</text>
+<text x="1088.0" y="603.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Kích hoạt Trigger BEFORE UPDATE</text>
+<text x="1088.0" y="618.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">trg_orders_enforce_deposit...</text>
+<polyline points="1088,632 1088,662" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<polygon points="1088,662 1186,692 1088,722 990,692" fill="#FFFFFF" stroke="#222222" stroke-width="1.25"/>
+<text x="1088" y="689.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#111111" text-anchor="middle">Cần cọc nhưng</text>
+<text x="1088" y="703.0" font-family="Segoe UI, Arial, sans-serif" font-size="10.8" font-weight="bold" fill="#111111" text-anchor="middle">chưa nhận cọc?</text>
+<polyline points="990,692 966,692 966,782 950,782" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="934.0" y="728" width="64.0" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="966" y="739" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#334155" text-anchor="middle">[Vi phạm]</text>
+<rect x="762" y="754" width="188" height="56" rx="10" ry="10" fill="#FEF2F2" stroke="#222222" stroke-width="1.25"/>
+<text x="856.0" y="778.2" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">SIGNAL SQLSTATE &#x27;45000&#x27;</text>
+<text x="856.0" y="793.8" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Hủy câu lệnh &amp; ROLLBACK</text>
+<polyline points="762,782 702,782" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="406" y="752" width="296" height="60" rx="10" ry="10" fill="#FEF2F2" stroke="#222222" stroke-width="1.25"/>
+<text x="554.0" y="770.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Hiển thị cảnh báo lỗi từ MySQL:</text>
+<text x="554.0" y="786.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">&quot;Đơn hàng chưa nhận tiền cọc nên chưa</text>
+<text x="554.0" y="801.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">thể chuyển sang Đang giao / Hoàn tất&quot;</text>
+<polyline points="1088,722 1088,846" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="1114" y="774" width="58.0" height="14" fill="#FFFFFF" opacity="0.92"/>
+<text x="1118" y="785" font-family="Segoe UI, Arial, sans-serif" font-size="10.2" font-weight="bold" fill="#334155" text-anchor="start">[Hợp lệ]</text>
+<rect x="1004" y="846" width="168" height="42" rx="10" ry="10" fill="#F0FDF4" stroke="#222222" stroke-width="1.25"/>
+<text x="1088.0" y="871.0" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">COMMIT Transaction</text>
+<polyline points="1004,867 702,867" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<rect x="406" y="844" width="296" height="46" rx="10" ry="10" fill="#F0FDF4" stroke="#222222" stroke-width="1.25"/>
+<text x="554.0" y="863.2" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">Cập nhật trạng thái đơn thành công</text>
+<text x="554.0" y="878.8" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" font-weight="normal" fill="#111111" text-anchor="middle">&amp; làm mới KPI trên Dashboard</text>
+<polyline points="406,701 382,701 382,944 540,944" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<polyline points="406,782 382,782" fill="none" stroke="#222222" stroke-width="1.25"/>
+<polyline points="554,890 554,931" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<polygon points="554,931 567,944 554,957 541,944" fill="#FFFFFF" stroke="#222222" stroke-width="1.25"/>
+<polyline points="554,957 554,982" fill="none" stroke="#222222" stroke-width="1.25" marker-end="url(#arrow-open)"/>
+<circle cx="554" cy="995" r="11" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<circle cx="554" cy="995" r="6.5" fill="#111111"/>
+</svg>

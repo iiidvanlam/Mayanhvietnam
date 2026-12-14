@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="820" viewBox="0 0 1360 820">
+  <defs>
+    <marker id="arrow-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#222222" stroke-width="1.3"/>
+    </marker>
+    <marker id="arrow-solid" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 10 5 L 1 9 Z" fill="#222222"/>
+    </marker>
+    <marker id="gen-hollow" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="12" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 13 6 L 1 11 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    </marker>
+    <marker id="comp-diamond" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#222222" stroke="#222222" stroke-width="1.1"/>
+    </marker>
+    <marker id="agg-diamond" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+    </marker>
+    <!-- Crow's foot markers for ERD -->
+    <marker id="cf-one" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <line x1="8" y1="2" x2="8" y2="12" stroke="#334155" stroke-width="1.5"/>
+      <line x1="11" y1="2" x2="11" y2="12" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="cf-zero-one" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="14" markerHeight="11" orient="auto-start-reverse">
+      <circle cx="5" cy="7" r="3.2" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+      <line x1="12" y1="2" x2="12" y2="12" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="cf-many" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="14" markerHeight="11" orient="auto-start-reverse">
+      <circle cx="4.5" cy="7" r="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+      <line x1="9" y1="7" x2="16" y2="2" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="7" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="12" stroke="#334155" stroke-width="1.4"/>
+    </marker>
+    <marker id="cf-one-many" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="14" markerHeight="11" orient="auto-start-reverse">
+      <line x1="6" y1="2" x2="6" y2="12" stroke="#334155" stroke-width="1.5"/>
+      <line x1="9" y1="7" x2="16" y2="2" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="7" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="12" stroke="#334155" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="1360" height="820" fill="#FFFFFF"/>
+  
+    <rect x="16" y="16" width="1328" height="788" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    <polygon points="16,16 562.0,16 562.0,32 552.0,42 16,42" fill="#F3F5F8" stroke="#222222" stroke-width="1.2"/>
+    <text x="26" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">uc Sơ đồ Use Case chi tiết — Phân rã Mua sắm, Đặt cọc &amp; Xử lý đơn hàng</text>
+    
+<rect x="165" y="64" width="490" height="718" fill="#FFFFFF" stroke="#222222" stroke-width="1.35"/>
+<rect x="165" y="64" width="490" height="28" fill="#F1F5F9" stroke="#222222" stroke-width="1.2"/>
+<text x="410" y="82.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="middle">Phân hệ Mua sắm &amp; Đặt hàng trực tuyến</text>
+<rect x="680" y="64" width="510" height="718" fill="#FFFFFF" stroke="#222222" stroke-width="1.35"/>
+<rect x="680" y="64" width="510" height="28" fill="#F1F5F9" stroke="#222222" stroke-width="1.2"/>
+<text x="935" y="82.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="middle">Phân hệ POS, Xử lý đơn &amp; Kho máy cũ</text>
+<circle cx="84" cy="366" r="10" fill="#FFFCE8" stroke="#222222" stroke-width="1.35"/>
+<line x1="84" y1="376" x2="84" y2="400" stroke="#222222" stroke-width="1.35"/>
+<line x1="68" y1="385" x2="100" y2="385" stroke="#222222" stroke-width="1.35"/>
+<line x1="84" y1="400" x2="71" y2="418" stroke="#222222" stroke-width="1.35"/>
+<line x1="84" y1="400" x2="97" y2="418" stroke="#222222" stroke-width="1.35"/>
+<text x="84" y="433.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="middle">Khách hàng /</text>
+<text x="84" y="449.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="middle">Khách vãng lai</text>
+<circle cx="1272" cy="236" r="10" fill="#FFFCE8" stroke="#222222" stroke-width="1.35"/>
+<line x1="1272" y1="246" x2="1272" y2="270" stroke="#222222" stroke-width="1.35"/>
+<line x1="1256" y1="255" x2="1288" y2="255" stroke="#222222" stroke-width="1.35"/>
+<line x1="1272" y1="270" x2="1259" y2="288" stroke="#222222" stroke-width="1.35"/>
+<line x1="1272" y1="270" x2="1285" y2="288" stroke="#222222" stroke-width="1.35"/>
+<text x="1272" y="303.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="middle">Nhân viên</text>
+<text x="1272" y="319.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="middle">(Staff)</text>
+<circle cx="1272" cy="566" r="10" fill="#FFFCE8" stroke="#222222" stroke-width="1.35"/>
+<line x1="1272" y1="576" x2="1272" y2="600" stroke="#222222" stroke-width="1.35"/>
+<line x1="1256" y1="585" x2="1288" y2="585" stroke="#222222" stroke-width="1.35"/>
+<line x1="1272" y1="600" x2="1259" y2="618" stroke="#222222" stroke-width="1.35"/>
+<line x1="1272" y1="600" x2="1285" y2="618" stroke="#222222" stroke-width="1.35"/>
+<text x="1272" y="633.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="middle">Quản trị viên</text>
+<text x="1272" y="649.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="middle">(Admin)</text>
+<line x1="1272" y1="546" x2="1272" y2="336" stroke="#222222" stroke-width="1.35" marker-end="url(#gen-hollow)"/>
+<line x1="108" y1="382" x2="188" y2="220" stroke="#333333" stroke-width="1.2"/>
+<line x1="108" y1="398" x2="188" y2="550" stroke="#333333" stroke-width="1.2"/>
+<line x1="446" y1="145" x2="368" y2="210" stroke="#333333" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="374" y="165" width="68" height="14" fill="#FFFFFF" opacity="0.94"/>
+<text x="408" y="176" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#334155" text-anchor="middle">«extend»</text>
+<line x1="446" y1="220" x2="372" y2="220" stroke="#333333" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="375" y="203" width="68" height="14" fill="#FFFFFF" opacity="0.94"/>
+<text x="409" y="214" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#334155" text-anchor="middle">«extend»</text>
+<line x1="446" y1="295" x2="368" y2="230" stroke="#333333" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="374" y="257" width="68" height="14" fill="#FFFFFF" opacity="0.94"/>
+<text x="408" y="268" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#334155" text-anchor="middle">«extend»</text>
+<line x1="366" y1="538" x2="446" y2="445" stroke="#333333" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="374" y="477" width="68" height="14" fill="#FFFFFF" opacity="0.94"/>
+<text x="408" y="488" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#334155" text-anchor="middle">«include»</text>
+<line x1="372" y1="548" x2="446" y2="525" stroke="#333333" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="375" y="521" width="68" height="14" fill="#FFFFFF" opacity="0.94"/>
+<text x="409" y="532" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#334155" text-anchor="middle">«include»</text>
+<line x1="446" y1="615" x2="366" y2="562" stroke="#333333" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="374" y="583" width="68" height="14" fill="#FFFFFF" opacity="0.94"/>
+<text x="408" y="594" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#334155" text-anchor="middle">«extend»</text>
+<line x1="542" y1="639" x2="542" y2="691" stroke="#333333" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="546" y="657" width="68" height="14" fill="#FFFFFF" opacity="0.94"/>
+<text x="580" y="668" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#334155" text-anchor="middle">«include»</text>
+<ellipse cx="280" cy="220" rx="92" ry="26" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="280" y="216.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Xem chi tiết sản phẩm</text>
+<text x="280" y="231.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">&amp; chọn biến thể / giá kép</text>
+<ellipse cx="280" cy="550" rx="92" ry="26" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="280" y="546.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Đặt hàng từ Giỏ hàng</text>
+<text x="280" y="561.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">(Transaction MySQL)</text>
+<ellipse cx="542" cy="145" rx="96" ry="23" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="542" y="141.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Phóng to ảnh &amp; Xem</text>
+<text x="542" y="156.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Video đánh giá</text>
+<ellipse cx="542" cy="220" rx="96" ry="23" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="542" y="216.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Thêm vào So sánh</text>
+<text x="542" y="231.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">(tối đa 3 sản phẩm)</text>
+<ellipse cx="542" cy="295" rx="96" ry="23" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="542" y="291.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Chọn mua Máy cũ</text>
+<text x="542" y="306.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">theo từng chi nhánh</text>
+<ellipse cx="542" cy="445" rx="96" ry="24" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="542" y="441.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Khóa dòng kiểm tra</text>
+<text x="542" y="456.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">&amp; trừ tồn kho (FOR UPDATE)</text>
+<ellipse cx="542" cy="525" rx="96" ry="24" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="542" y="521.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Tính tiền cọc theo bậc</text>
+<text x="542" y="536.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">(10% / 15% / 20%)</text>
+<ellipse cx="542" cy="615" rx="96" ry="24" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="542" y="611.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Thanh toán cọc qua</text>
+<text x="542" y="626.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Mã QR nội bộ (Java2D)</text>
+<ellipse cx="542" cy="715" rx="96" ry="24" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="542" y="711.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Ghi lịch sử thanh toán</text>
+<text x="542" y="726.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">(sp_confirm_order_deposit)</text>
+<line x1="1248" y1="252" x2="1172" y2="185" stroke="#333333" stroke-width="1.2"/>
+<line x1="1248" y1="264" x2="1172" y2="375" stroke="#333333" stroke-width="1.2"/>
+<line x1="1248" y1="274" x2="1172" y2="515" stroke="#333333" stroke-width="1.2"/>
+<line x1="1248" y1="590" x2="1172" y2="675" stroke="#333333" stroke-width="1.2"/>
+<line x1="886" y1="145" x2="984" y2="175" stroke="#333333" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="899" y="143" width="68" height="14" fill="#FFFFFF" opacity="0.94"/>
+<text x="933" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#334155" text-anchor="middle">«extend»</text>
+<line x1="984" y1="195" x2="886" y2="225" stroke="#333333" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="899" y="209" width="68" height="14" fill="#FFFFFF" opacity="0.94"/>
+<text x="933" y="220" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#334155" text-anchor="middle">«include»</text>
+<line x1="984" y1="367" x2="886" y2="338" stroke="#333333" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="899" y="338" width="68" height="14" fill="#FFFFFF" opacity="0.94"/>
+<text x="933" y="349" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#334155" text-anchor="middle">«include»</text>
+<line x1="886" y1="425" x2="984" y2="385" stroke="#333333" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="899" y="403" width="68" height="14" fill="#FFFFFF" opacity="0.94"/>
+<text x="933" y="414" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#334155" text-anchor="middle">«extend»</text>
+<line x1="980" y1="515" x2="886" y2="515" stroke="#333333" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="899" y="497" width="68" height="14" fill="#FFFFFF" opacity="0.94"/>
+<text x="933" y="508" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#334155" text-anchor="middle">«include»</text>
+<line x1="980" y1="675" x2="886" y2="675" stroke="#333333" stroke-width="1.15" stroke-dasharray="5,4" marker-end="url(#arrow-open)"/>
+<rect x="899" y="657" width="68" height="14" fill="#FFFFFF" opacity="0.94"/>
+<text x="933" y="668" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-style="italic" fill="#334155" text-anchor="middle">«include»</text>
+<ellipse cx="1076" cy="185" rx="96" ry="25" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="1076" y="181.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Lập hóa đơn bán hàng</text>
+<text x="1076" y="196.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">tại quầy (POS)</text>
+<ellipse cx="1076" cy="375" rx="96" ry="25" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="1076" y="371.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Cập nhật trạng thái</text>
+<text x="1076" y="386.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">đơn hàng (OrderPanel)</text>
+<ellipse cx="1076" cy="515" rx="96" ry="25" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="1076" y="511.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Xác nhận đã nhận tiền cọc</text>
+<text x="1076" y="526.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">thủ công tại quầy</text>
+<ellipse cx="1076" cy="675" rx="96" ry="25" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="1076" y="671.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Thêm/Sửa/Xóa Kho máy cũ</text>
+<text x="1076" y="686.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">&amp; Sản phẩm (CRUD)</text>
+<ellipse cx="792" cy="145" rx="94" ry="23" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="792" y="141.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">In hóa đơn bán hàng</text>
+<text x="792" y="156.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">(JTextArea.print)</text>
+<ellipse cx="792" cy="225" rx="94" ry="23" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="792" y="221.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Trừ kho hàng mới /</text>
+<text x="792" y="236.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">đánh dấu máy cũ đã bán</text>
+<ellipse cx="792" cy="338" rx="94" ry="24" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="792" y="334.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Kiểm tra đã cọc trước giao</text>
+<text x="792" y="349.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">(Trigger BEFORE UPDATE)</text>
+<ellipse cx="792" cy="425" rx="94" ry="24" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="792" y="421.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Hủy đơn hàng &amp; Tự động</text>
+<text x="792" y="436.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">hoàn tồn kho / máy cũ</text>
+<ellipse cx="792" cy="515" rx="94" ry="24" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="792" y="511.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Thực thi Stored Procedure</text>
+<text x="792" y="526.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">sp_confirm_order_deposit</text>
+<ellipse cx="792" cy="675" rx="94" ry="25" fill="#FFFCE8" stroke="#222222" stroke-width="1.25"/>
+<text x="792" y="671.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">Trigger tự đồng bộ</text>
+<text x="792" y="686.5" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="normal" fill="#111111" text-anchor="middle">used_count &amp; min_used_price</text>
+</svg>

@@ -1,0 +1,63 @@
+@startuml
+scale 2.2
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 12
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.1
+skinparam ActivityBackgroundColor #FFFCE8
+skinparam ActivityBorderColor #222222
+skinparam ActivityDiamondBackgroundColor #FFFFFF
+skinparam ActivityDiamondBorderColor #222222
+skinparam ActivityStartColor #111111
+skinparam ActivityEndColor #111111
+skinparam SwimlaneBorderColor #444444
+skinparam SwimlaneTitleBackgroundColor #EEF2F7
+skinparam SwimlaneTitleFontStyle bold
+
+|Nhân viên / Quản trị viên|
+start
+:Mở màn hình Quản lý đơn hàng\n(OrderPanel) và chọn đơn hàng;
+
+if (Khách nộp cọc thủ công?) then (Có)
+    :Bấm "Xác nhận đã nhận cọc";
+    |Ứng dụng Java Swing|
+    :Gọi confirmManualDeposit(orderCode)\ntrên luồng nền SwingWorker;
+    |CSDL MySQL & Triggers|
+    :Thực thi Stored Procedure\nsp_confirm_order_deposit(...);
+    :Cập nhật orders (deposit_paid / confirmed)\nvà ghi lịch sử vào payment_transactions;
+    |Ứng dụng Java Swing|
+    :Làm mới bảng đơn hàng (Đã đặt cọc);
+else (Không)
+endif
+
+|Nhân viên / Quản trị viên|
+:Chọn chuyển trạng thái đơn hàng\n(Giao hàng / Hoàn tất / Hủy đơn);
+|Ứng dụng Java Swing|
+:Gọi updateOrderStatus(orderId, newStatus)\ntrong Transaction JDBC;
+|CSDL MySQL & Triggers|
+:Bắt đầu Transaction (setAutoCommit = false)\nvà khóa dòng (SELECT status FROM orders FOR UPDATE);
+
+if (Trạng thái mới là 'cancelled'?) then (Có\n(Hủy đơn))
+    :UPDATE orders SET status = 'cancelled';
+    :Thực thi restoreInventoryForOrder(orderId):\nCộng lại stock_quantity (products & variants)\nvà mở lại used_units.is_available = 1\n(Trigger tự đồng bộ products.used_count);
+    :COMMIT Transaction;
+    |Ứng dụng Java Swing|
+    :Thông báo hủy đơn & hoàn tồn kho thành công;
+else (Không\n(Giao hàng / Hoàn tất))
+    |CSDL MySQL & Triggers|
+    :UPDATE orders SET status = newStatus\nKích hoạt Trigger BEFORE UPDATE\ntrg_orders_enforce_deposit_before_shipping;
+    if (Cần cọc nhưng chưa nhận cọc?) then (Vi phạm)
+        :Trigger phát SIGNAL SQLSTATE '45000'\nHủy câu lệnh & ROLLBACK Transaction;
+        |Ứng dụng Java Swing|
+        :Hiển thị cảnh báo lỗi từ MySQL:\n"Đơn hàng chưa nhận tiền cọc nên\nchưa thể chuyển sang Đang giao / Hoàn tất";
+    else (Hợp lệ)
+        |CSDL MySQL & Triggers|
+        :COMMIT Transaction;
+        |Ứng dụng Java Swing|
+        :Cập nhật trạng thái đơn & làm mới Dashboard;
+    endif
+endif
+stop
+@enduml

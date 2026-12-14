@@ -1,0 +1,78 @@
+@startuml
+!pragma teoz true
+scale 3.0
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 14
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.35
+skinparam SequenceLifeLineBorderColor #444444
+skinparam SequenceLifeLineBackgroundColor #FFFFFF
+skinparam SequenceParticipantBorderColor #222222
+skinparam SequenceParticipantBackgroundColor #FFFCE8
+skinparam SequenceParticipantFontStyle bold
+skinparam SequenceActorBorderColor #222222
+skinparam SequenceActorBackgroundColor #FFFCE8
+skinparam SequenceGroupBorderColor #333333
+skinparam SequenceGroupBackgroundColor #F4F6F9
+skinparam SequenceGroupHeaderFontStyle bold
+skinparam SequenceDividerBorderColor #555555
+skinparam SequenceDividerBackgroundColor #F8F8F8
+skinparam NoteBackgroundColor #FFFFD8
+skinparam NoteBorderColor #666666
+
+mainframe sd Đăng nhập, Xác thực PBKDF2-SHA256 và Phân luồng 4 chế độ truy cập
+
+actor "Người dùng" as User
+participant ":MainFrame" as UI
+participant ":DatabaseClient" as DB
+database "MySQL\n(users)" as MySQL
+
+alt Chọn đăng nhập tài khoản (Khách hàng / Nhân viên / Quản trị viên)
+    User -> UI : Nhập email, mật khẩu và bấm "Đăng nhập"
+    activate UI
+    UI -> UI : Kiểm tra định dạng email, mật khẩu không rỗng
+    UI -> DB : signIn(email, password) [SwingWorker nền]
+    activate DB
+    DB -> MySQL : SELECT id, email, password_hash, full_name,\nphone, salutation, default_address, role\nFROM users WHERE LOWER(email) = ?
+    activate MySQL
+    MySQL --> DB : Trả về bản ghi tài khoản (hoặc rỗng)
+    deactivate MySQL
+
+    alt Không tìm thấy email
+        DB --> UI : throw IOException("Email hoặc mật khẩu không đúng")
+        UI --> User : Hiển thị hộp thoại cảnh báo lỗi
+    else Tìm thấy bản ghi tài khoản
+        DB -> DB : verifyPassword(password, password_hash)\n[PBKDF2WithHmacSHA256: 65.536 vòng, salt 16B,\nMessageDigest.isEqual hằng thời gian]
+        alt Mật khẩu không khớp
+            DB --> UI : throw IOException("Email hoặc mật khẩu không đúng")
+            UI --> User : Hiển thị hộp thoại cảnh báo lỗi
+        else Xác thực thành công
+            DB -> DB : Khởi tạo UserSession(id, email, fullName, role)
+            DB --> UI : Trả về UserSession
+            deactivate DB
+            UI -> UI : openWorkspace() — dựng thanh điều hướng theo role
+            alt role == "admin"
+                UI --> User : Mở màn hình Quản trị viên (mặc định: DashboardPanel)
+            else role == "staff"
+                UI --> User : Mở màn hình Nhân viên (mặc định: PosPanel)
+            else role == "customer"
+                UI --> User : Mở màn hình Khách hàng (mặc định: HomePanel)
+            end
+        end
+    end
+    deactivate UI
+else Chọn chế độ Khách vãng lai (Guest)
+    User -> UI : Bấm "Tiếp tục với vai trò Khách vãng lai"
+    activate UI
+    UI -> DB : enterGuestMode()
+    activate DB
+    DB --> UI : Trả về UserSession.guest()
+    deactivate DB
+    UI -> UI : openWorkspace() — kích hoạt StoreState cục bộ
+    UI --> User : Mở Cửa hàng chế độ xem tự do (HomePanel)
+    deactivate UI
+end
+@enduml

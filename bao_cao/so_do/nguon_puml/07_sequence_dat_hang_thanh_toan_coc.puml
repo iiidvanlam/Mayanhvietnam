@@ -1,0 +1,93 @@
+@startuml
+!pragma teoz true
+scale 3.0
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 16
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.45
+skinparam SequenceLifeLineBorderColor #444444
+skinparam SequenceLifeLineBackgroundColor #FFFFFF
+skinparam SequenceParticipantBorderColor #222222
+skinparam SequenceParticipantBackgroundColor #FFFCE8
+skinparam SequenceParticipantFontStyle bold
+skinparam SequenceActorBorderColor #222222
+skinparam SequenceActorBackgroundColor #FFFCE8
+skinparam SequenceGroupBorderColor #333333
+skinparam SequenceGroupBackgroundColor #F4F6F9
+skinparam SequenceGroupHeaderFontStyle bold
+<style>
+sequenceDiagram {
+  participant {
+    Padding 14
+  }
+}
+</style>
+
+mainframe sd Đặt hàng trong Transaction MySQL và Xác nhận tiền cọc qua Mã QR
+
+actor "Khách hàng /\nKhách vãng lai" as Buyer
+participant ":CartPanel" as Cart
+participant ":DatabaseClient" as DB
+database "MySQL\n(products, used_units,\norders, order_items,\npayment_transactions)" as MySQL
+participant ":OrderSuccessDialog" as Dialog
+
+Buyer -> Cart : Nhập thông tin nhận hàng, chọn PTTT\nvà bấm "Đặt hàng ngay"
+activate Cart
+Cart -> Cart : Kiểm tra giỏ không trống, họ tên, SĐT hợp lệ
+Cart -> DB : placeOrder(info, paymentMethod, items)\n[chạy trên SwingWorker nền]
+activate DB
+DB -> MySQL : setAutoCommit(false) — Bắt đầu Transaction
+activate MySQL
+
+loop Từng dòng sản phẩm trong giỏ
+    alt Hàng mới (item_type = 'new')
+        DB -> MySQL : SELECT ... FROM products\nWHERE id = ? FOR UPDATE
+        MySQL --> DB : Trả về tồn kho & giá\n(chính hãng / nhập khẩu)
+        DB -> MySQL : UPDATE products SET stock_quantity =\nstock_quantity - qty (+ trừ biến thể)
+    else Máy cũ (item_type = 'used')
+        DB -> MySQL : SELECT ... FROM used_units\nWHERE id = ? FOR UPDATE
+        MySQL --> DB : Trả về is_available & giá máy cũ
+        DB -> MySQL : UPDATE used_units SET is_available = 0\n[Trigger trg_used_units_after_update]
+    end
+end
+
+alt Hết tồn kho hoặc máy cũ đã có người đặt
+    DB -> MySQL : ROLLBACK
+    DB --> Cart : throw IOException(\n"Sản phẩm chỉ còn X trong kho")
+    Cart --> Buyer : Hiển thị cảnh báo lỗi,\ngiữ nguyên giỏ hàng
+else Đủ hàng toàn bộ đơn
+    DB -> DB : calculateDeposit(totalAmount)\nSinh mã MAVN-... & token
+    DB -> MySQL : INSERT INTO orders (...)
+    DB -> MySQL : INSERT INTO order_items (...) [Batch]
+    opt Khách đã đăng nhập (customer)
+        DB -> MySQL : DELETE FROM cart_items\nWHERE user_id = ?
+    end
+    DB -> MySQL : COMMIT
+    deactivate MySQL
+    DB --> Cart : Trả về OrderResult\n(orderId, orderCode, deposit, token)
+    deactivate DB
+
+    Cart -> Dialog : new OrderSuccessDialog(res)\n.setVisible(true)
+    deactivate Cart
+    activate Dialog
+    opt Phương thức BANK_TRANSFER (Chuyển khoản mã QR)
+        Dialog -> Dialog : Vẽ mã QR nội bộ\nbằng Java2D (QrCodeBox)
+        Dialog --> Buyer : Hiển thị thông tin cọc\n& mã QR chuyển khoản
+        Buyer -> Dialog : Bấm "Xác nhận đã chuyển khoản cọc"
+        Dialog -> DB : confirmQrDeposit(orderCode, token)
+        activate DB
+        DB -> MySQL : CALL sp_confirm_order_deposit(\norderCode, 'QR_TRANSFER', userId, note)
+        activate MySQL
+        MySQL -> MySQL : UPDATE orders SET\npayment_status='deposit_paid',\nstatus='confirmed', paid_at=NOW()\nINSERT INTO payment_transactions
+        MySQL --> DB : Hoàn tất Stored Procedure
+        deactivate MySQL
+        DB --> Dialog : Trả về DepositStatusResult\n(deposit_paid, confirmed, txCode)
+        deactivate DB
+        Dialog --> Buyer : Cập nhật trạng thái "Đã đặt cọc"\n& hiển thị mã giao dịch TX-...
+    end
+    deactivate Dialog
+end
+@enduml

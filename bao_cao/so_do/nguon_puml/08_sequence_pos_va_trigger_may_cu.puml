@@ -1,0 +1,79 @@
+@startuml
+!pragma teoz true
+scale 3.0
+skinparam backgroundColor #FFFFFF
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam defaultFontName "Segoe UI"
+skinparam defaultFontSize 14
+skinparam ArrowColor #222222
+skinparam ArrowThickness 1.35
+skinparam SequenceLifeLineBorderColor #444444
+skinparam SequenceLifeLineBackgroundColor #FFFFFF
+skinparam SequenceParticipantBorderColor #222222
+skinparam SequenceParticipantBackgroundColor #FFFCE8
+skinparam SequenceParticipantFontStyle bold
+skinparam SequenceActorBorderColor #222222
+skinparam SequenceActorBackgroundColor #FFFCE8
+skinparam SequenceGroupBorderColor #333333
+skinparam SequenceGroupBackgroundColor #F4F6F9
+skinparam SequenceGroupHeaderFontStyle bold
+<style>
+sequenceDiagram {
+  participant {
+    Padding 26
+  }
+}
+</style>
+
+mainframe sd Bán hàng tại quầy (POS) & Đồng bộ tự động kho máy cũ bằng Trigger MySQL
+
+actor "Nhân viên /\nQuản trị viên" as Staff
+participant ":PosPanel" as POS
+participant ":DatabaseClient" as DB
+database "MySQL\n(used_units, orders,\norder_items, payment_tx)" as MySQL
+participant "Trigger &\nStored Procedure" as Trg
+database "MySQL\n(products)" as ProdTbl
+
+Staff -> POS : Chọn hàng mới hoặc máy cũ vào phiếu POS,\nnhập khách hàng & tích "Đã thu đủ tiền tại quầy"
+activate POS
+POS -> DB : createPosOrder(customerInfo, lines, markPaid=true)
+activate DB
+DB -> DB : requireStaffOrAdmin() — kiểm tra quyền
+DB -> MySQL : setAutoCommit(false)
+activate MySQL
+
+loop Duyệt từng dòng trên phiếu bán hàng POS
+    alt Dòng là Máy cũ (usedUnitId != null)
+        DB -> MySQL : SELECT ... FROM used_units WHERE id = ? FOR UPDATE
+        MySQL --> DB : Xác nhận is_available = 1
+        DB -> MySQL : UPDATE used_units SET is_available = 0 WHERE id = ?
+        MySQL -> Trg : Kích hoạt AFTER UPDATE\ntrg_used_units_after_update
+        activate Trg
+        Trg -> Trg : CALL sp_sync_product_used_stats(NEW.product_id)
+        Trg -> ProdTbl : UPDATE products SET\nused_count = COUNT(available),\nmin_used_price = MIN(price)
+        activate ProdTbl
+        ProdTbl --> Trg : Cập nhật thống kê máy cũ thành công
+        deactivate ProdTbl
+        deactivate Trg
+    else Dòng là Hàng mới (usedUnitId == null)
+        DB -> ProdTbl : SELECT ... FROM products WHERE id = ? FOR UPDATE
+        activate ProdTbl
+        ProdTbl --> DB : Kiểm tra stock_quantity >= qty
+        DB -> ProdTbl : UPDATE products SET\nstock_quantity = stock_quantity - qty
+        deactivate ProdTbl
+    end
+end
+
+DB -> MySQL : INSERT INTO orders (order_code='POS-...',\npayment_status='paid', status='completed')
+DB -> MySQL : INSERT INTO order_items (...) [Batch]
+DB -> MySQL : INSERT INTO payment_transactions\n(transaction_code='POS-TX-...', status='success')
+DB -> MySQL : COMMIT
+deactivate MySQL
+DB --> POS : Trả về OrderResult(POS-yyyyMMdd-XXXXX, completed)
+deactivate DB
+
+POS -> POS : Hiển thị hóa đơn POS & cho phép in (JTextArea.print)\nGọi ctx.dataChanged() làm mới tồn kho
+POS --> Staff : Thông báo tạo đơn POS thành công & xuất hóa đơn
+deactivate POS
+@enduml

@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="860" viewBox="0 0 1240 860">
+  <defs>
+    <marker id="arrow-open" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 10 5 L 1 9" fill="none" stroke="#222222" stroke-width="1.3"/>
+    </marker>
+    <marker id="arrow-solid" viewBox="0 0 12 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M 1 1 L 10 5 L 1 9 Z" fill="#222222"/>
+    </marker>
+    <marker id="gen-hollow" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="12" markerHeight="10" orient="auto-start-reverse">
+      <path d="M 1 1 L 13 6 L 1 11 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    </marker>
+    <marker id="comp-diamond" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#222222" stroke="#222222" stroke-width="1.1"/>
+    </marker>
+    <marker id="agg-diamond" viewBox="0 0 16 10" refX="1" refY="5" markerWidth="13" markerHeight="9" orient="auto">
+      <path d="M 1 5 L 8 1 L 15 5 L 8 9 Z" fill="#FFFFFF" stroke="#222222" stroke-width="1.2"/>
+    </marker>
+    <!-- Crow's foot markers for ERD -->
+    <marker id="cf-one" viewBox="0 0 14 14" refX="12" refY="7" markerWidth="11" markerHeight="11" orient="auto-start-reverse">
+      <line x1="8" y1="2" x2="8" y2="12" stroke="#334155" stroke-width="1.5"/>
+      <line x1="11" y1="2" x2="11" y2="12" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="cf-zero-one" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="14" markerHeight="11" orient="auto-start-reverse">
+      <circle cx="5" cy="7" r="3.2" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+      <line x1="12" y1="2" x2="12" y2="12" stroke="#334155" stroke-width="1.5"/>
+    </marker>
+    <marker id="cf-many" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="14" markerHeight="11" orient="auto-start-reverse">
+      <circle cx="4.5" cy="7" r="3" fill="#FFFFFF" stroke="#334155" stroke-width="1.3"/>
+      <line x1="9" y1="7" x2="16" y2="2" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="7" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="12" stroke="#334155" stroke-width="1.4"/>
+    </marker>
+    <marker id="cf-one-many" viewBox="0 0 18 14" refX="16" refY="7" markerWidth="14" markerHeight="11" orient="auto-start-reverse">
+      <line x1="6" y1="2" x2="6" y2="12" stroke="#334155" stroke-width="1.5"/>
+      <line x1="9" y1="7" x2="16" y2="2" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="7" stroke="#334155" stroke-width="1.4"/>
+      <line x1="9" y1="7" x2="16" y2="12" stroke="#334155" stroke-width="1.4"/>
+    </marker>
+    
+  </defs>
+  <rect x="0" y="0" width="1240" height="860" fill="#FFFFFF"/>
+  
+    <rect x="16" y="16" width="1208" height="828" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+    <polygon points="16,16 562.0,16 562.0,32 552.0,42 16,42" fill="#F3F5F8" stroke="#222222" stroke-width="1.2"/>
+    <text x="26" y="33" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">dep Kiến trúc phân tầng &amp; Triển khai Phần mềm Desktop Máy Ảnh Việt Nam</text>
+    
+<polygon points="46,62 58,52 1206,52 1194,62" fill="#E9EEF4" stroke="#222222" stroke-width="1.2"/>
+<polygon points="1194,62 1206,52 1206,816 1194,826" fill="#DCE3EC" stroke="#222222" stroke-width="1.2"/>
+<rect x="46" y="62" width="1148" height="764" fill="#FAFBFC" stroke="#222222" stroke-width="1.3"/>
+<text x="620.0" y="84.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#111111" text-anchor="middle">«device» Máy tính Windows (Vận hành 100% Offline)</text>
+<rect x="74" y="104" width="1084" height="476" fill="#FFFFFF" stroke="#334155" stroke-width="1.3" stroke-dasharray="none"/>
+<rect x="74" y="104" width="1084" height="28" fill="#E6EEF7" stroke="#334155" stroke-width="1.2"/>
+<text x="616.0" y="122.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="bold" fill="#111111" text-anchor="middle">«executionEnvironment» Java 17 Runtime (JVM) — Ứng dụng Desktop (desktop-app · 47 lớp Java)</text>
+<rect x="92" y="144" width="1048" height="152" fill="#FFFCE8" stroke="#222222" stroke-width="1.2"/>
+<rect x="92" y="144" width="1048" height="25" fill="#F4ECC8" stroke="#222222" stroke-width="1.1"/>
+<text x="104" y="161" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">1. Tầng Trình diễn (Presentation Layer — Thuần Java Swing + FlatLaf 3.5.4 + Java2D)</text>
+<rect x="102.0" y="178" width="334.6666666666667" height="108" fill="#FFFFFF" stroke="#555555" stroke-width="1"/>
+<text x="269.33333333333337" y="195" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">Khung ứng dụng &amp; Tiện ích đồ họa</text>
+<line x1="102.0" y1="201" x2="436.6666666666667" y2="201" stroke="#888888" stroke-width="0.8"/>
+<text x="112.0" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• DesktopApplication, MainFrame, ForgotPasswordDialog</text>
+<text x="112.0" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• FeaturePanel, CrudPanel&lt;T&gt;, FormDialog</text>
+<text x="112.0" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• Ui, NavIcons (vector), BarChart, QrCodeBox</text>
+<rect x="448.6666666666667" y="178" width="334.6666666666667" height="108" fill="#FFFFFF" stroke="#555555" stroke-width="1"/>
+<text x="616.0" y="195" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">Phân hệ Mua sắm (Guest / Customer)</text>
+<line x1="448.6666666666667" y1="201" x2="783.3333333333334" y2="201" stroke="#888888" stroke-width="0.8"/>
+<text x="458.6666666666667" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• HomePanel (Banner, Flash Sale), ShopPanel</text>
+<text x="458.6666666666667" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• ProductDetailDialog, CompareDialog (3 SP)</text>
+<text x="458.6666666666667" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• CartPanel, OrderSuccessDialog, MyOrdersPanel</text>
+<rect x="795.3333333333334" y="178" width="334.6666666666667" height="108" fill="#FFFFFF" stroke="#555555" stroke-width="1"/>
+<text x="962.6666666666667" y="195" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">Phân hệ Vận hành &amp; Quản trị (Staff / Admin)</text>
+<line x1="795.3333333333334" y1="201" x2="1130.0" y2="201" stroke="#888888" stroke-width="0.8"/>
+<text x="805.3333333333334" y="218" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• DashboardPanel (KPI + Biểu đồ 6/12 tháng)</text>
+<text x="805.3333333333334" y="234" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• PosPanel (Bán tại quầy + In HĐ), OrderPanel</text>
+<text x="805.3333333333334" y="250" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• ProductPanel, UsedUnitsPanel, Danh mục/Hãng/CN</text>
+<rect x="92" y="318" width="1048" height="110" fill="#FFFCE8" stroke="#222222" stroke-width="1.2"/>
+<rect x="92" y="318" width="1048" height="25" fill="#F4ECC8" stroke="#222222" stroke-width="1.1"/>
+<text x="104" y="335" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">2. Tầng Điều phối &amp; Trạng thái Ứng dụng (Application, Concurrency &amp; Cache Layer)</text>
+<rect x="102.0" y="352" width="334.6666666666667" height="66" fill="#FFFFFF" stroke="#555555" stroke-width="1"/>
+<text x="269.33333333333337" y="369" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">Điều phối bất đồng bộ (EDT Safe)</text>
+<line x1="102.0" y1="375" x2="436.6666666666667" y2="375" stroke="#888888" stroke-width="0.8"/>
+<text x="112.0" y="392" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• AppContext.runAsync() dùng SwingWorker</text>
+<text x="112.0" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• Tách luồng truy vấn CSDL khỏi giao diện</text>
+<rect x="448.6666666666667" y="352" width="334.6666666666667" height="66" fill="#FFFFFF" stroke="#555555" stroke-width="1"/>
+<text x="616.0" y="369" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">Trạng thái phiên &amp; Mua sắm cục bộ</text>
+<line x1="448.6666666666667" y1="375" x2="783.3333333333334" y2="375" stroke="#888888" stroke-width="0.8"/>
+<text x="458.6666666666667" y="392" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• UserSession (guest/customer/staff/admin)</text>
+<text x="458.6666666666667" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• StoreState (so sánh 3 SP, xem gần đây, giỏ)</text>
+<rect x="795.3333333333334" y="352" width="334.6666666666667" height="66" fill="#FFFFFF" stroke="#555555" stroke-width="1"/>
+<text x="962.6666666666667" y="369" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">Giải mã &amp; Cache ảnh đa luồng</text>
+<line x1="795.3333333333334" y1="375" x2="1130.0" y2="375" stroke="#888888" stroke-width="0.8"/>
+<text x="805.3333333333334" y="392" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• ImageStore (LRU 64 ảnh / 128 icon, 4 luồng)</text>
+<text x="805.3333333333334" y="408" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• TwelveMonkeys ImageIO (WebP / JPG / PNG)</text>
+<rect x="92" y="450" width="1048" height="114" fill="#FFFCE8" stroke="#222222" stroke-width="1.2"/>
+<rect x="92" y="450" width="1048" height="25" fill="#F4ECC8" stroke="#222222" stroke-width="1.1"/>
+<text x="104" y="467" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111">3. Tầng Truy cập Dữ liệu &amp; Bảo mật (Data Access Layer — JDBC + PBKDF2 + Models)</text>
+<rect x="102.0" y="484" width="334.6666666666667" height="70" fill="#FFFFFF" stroke="#555555" stroke-width="1"/>
+<text x="269.33333333333337" y="501" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">Cấu hình &amp; Kết nối JDBC</text>
+<line x1="102.0" y1="507" x2="436.6666666666667" y2="507" stroke="#888888" stroke-width="0.8"/>
+<text x="112.0" y="524" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• DatabaseConfig (đọc local.properties)</text>
+<text x="112.0" y="540" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• JDBC Driver: mysql-connector-j 8.4.0</text>
+<rect x="448.6666666666667" y="484" width="334.6666666666667" height="70" fill="#FFFFFF" stroke="#555555" stroke-width="1"/>
+<text x="616.0" y="501" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">DatabaseClient (2.207 dòng · ACID)</text>
+<line x1="448.6666666666667" y1="507" x2="783.3333333333334" y2="507" stroke="#888888" stroke-width="0.8"/>
+<text x="458.6666666666667" y="524" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• PreparedStatement &amp; CallableStatement</text>
+<text x="458.6666666666667" y="540" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• Transaction (FOR UPDATE) + PBKDF2 / OTP</text>
+<rect x="795.3333333333334" y="484" width="334.6666666666667" height="70" fill="#FFFFFF" stroke="#555555" stroke-width="1"/>
+<text x="962.6666666666667" y="501" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="bold" fill="#111111" text-anchor="middle">Lớp Thực thể &amp; JSON (Gson 2.11.0)</text>
+<line x1="795.3333333333334" y1="507" x2="1130.0" y2="507" stroke="#888888" stroke-width="0.8"/>
+<text x="805.3333333333334" y="524" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• Product, ProductVariant, UsedUnit, Order</text>
+<text x="805.3333333333334" y="540" font-family="Segoe UI, Arial, sans-serif" font-size="11" fill="#222222">• OrderItem, CartItem, Customer, Category, Brand</text>
+<line x1="334" y1="296" x2="334" y2="318" stroke="#222222" stroke-width="1.3" marker-end="url(#arrow-solid)"/>
+<line x1="616.0" y1="296" x2="616.0" y2="318" stroke="#222222" stroke-width="1.3" marker-end="url(#arrow-solid)"/>
+<line x1="898" y1="296" x2="898" y2="318" stroke="#222222" stroke-width="1.3" marker-end="url(#arrow-solid)"/>
+<line x1="334" y1="428" x2="334" y2="450" stroke="#222222" stroke-width="1.3" marker-end="url(#arrow-solid)"/>
+<line x1="616.0" y1="428" x2="616.0" y2="450" stroke="#222222" stroke-width="1.3" marker-end="url(#arrow-solid)"/>
+<line x1="898" y1="428" x2="898" y2="450" stroke="#222222" stroke-width="1.3" marker-end="url(#arrow-solid)"/>
+<rect x="74" y="636" width="620" height="178" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="74" y="636" width="620" height="28" fill="#DCE8F5" stroke="#222222" stroke-width="1.2"/>
+<text x="384.0" y="654.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111" text-anchor="middle">«database» XAMPP MariaDB 10.4 / MySQL (127.0.0.1:3307 — CSDL: mayanh_vietnam)</text>
+<text x="88" y="684" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">• 13 Bảng chuẩn hóa InnoDB (utf8mb4_unicode_ci): users, categories, brands, branches,</text>
+<text x="88" y="702" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">  products (101 SP / 77 bán), product_variants, used_units (83 máy / 73 sẵn),</text>
+<text x="88" y="720" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">  wishlists, cart_items, orders, order_items, payment_transactions, password_resets.</text>
+<text x="88" y="738" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">• 4 Triggers nghiệp vụ: trg_used_units_after_insert/update/delete,</text>
+<text x="88" y="756" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">  trg_orders_enforce_deposit_before_shipping (chặn giao khi chưa nhận cọc).</text>
+<text x="88" y="774" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">• 3 Stored Procedures: sp_sync_product_used_stats, sp_get_admin_dashboard_stats,</text>
+<text x="88" y="792" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">  sp_confirm_order_deposit (ghi lịch sử giao dịch &amp; cập nhật trạng thái đơn).</text>
+<rect x="730" y="636" width="428" height="178" fill="#FFFFFF" stroke="#222222" stroke-width="1.3"/>
+<rect x="730" y="636" width="428" height="28" fill="#E8F0E5" stroke="#222222" stroke-width="1.2"/>
+<text x="944.0" y="654.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111111" text-anchor="middle">«artifact» Kho Tài nguyên Cục bộ (Local Storage)</text>
+<text x="744" y="684" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">• desktop-app/assets/images/: 205 hình ảnh sản phẩm</text>
+<text x="744" y="702" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">  thật (.webp / .jpg / .png) không phụ thuộc Internet.</text>
+<text x="744" y="720" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">• desktop-app/assets/images/uploads/: Lưu ảnh mới</text>
+<text x="744" y="738" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">  khi Quản trị viên tải ảnh từ máy tính trong ProductDialog.</text>
+<text x="744" y="756" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">• local.properties: Cấu hình DB_HOST, DB_PORT,</text>
+<text x="744" y="774" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">  DB_NAME, DB_USER, DB_PASSWORD linh hoạt.</text>
+<text x="744" y="792" font-family="Segoe UI, Arial, sans-serif" font-size="11.2" fill="#1E293B">• start-app.bat / start-mysql.bat: Khởi chạy 1 chạm.</text>
+<line x1="384" y1="580" x2="384" y2="636" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow-solid)" marker-start="url(#arrow-solid)"/>
+<rect x="244" y="592" width="280" height="32" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9"/>
+<text x="384" y="601.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#111111" text-anchor="middle">TCP/IP · JDBC (jdbc:mysql://127.0.0.1:3307)</text>
+<text x="384" y="614.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#111111" text-anchor="middle">PreparedStatement / CallableStatement / ACID</text>
+<line x1="944" y1="580" x2="944" y2="636" stroke="#222222" stroke-width="1.4" marker-end="url(#arrow-solid)" marker-start="url(#arrow-solid)"/>
+<rect x="810" y="592" width="268" height="32" fill="#FFFFFF" stroke="#94A3B8" stroke-width="0.9"/>
+<text x="944" y="601.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#111111" text-anchor="middle">Local File I/O (java.nio.file + ImageIO)</text>
+<text x="944" y="614.5" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="normal" fill="#111111" text-anchor="middle">Đọc/Ghi ảnh cục bộ &amp; tệp local.properties</text>
+</svg>
